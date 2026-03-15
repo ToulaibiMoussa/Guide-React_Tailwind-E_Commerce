@@ -3,26 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React × Tailwind — Curriculum E-Commerce</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <!-- SEO -->
 <meta name="description" content="Parcours pas à pas pour apprendre React et Tailwind en construisant un site e-commerce complet. Modules, composants, routing, état, Context API et déploiement.">
 <meta name="keywords" content="React Tailwind, e-commerce, tutoriel, Vite, React Router, Context API, développement web">
 <meta name="robots" content="index, follow">
-<meta name="author" content="Toulaibi Moussa">
+<meta name="author" content="Toulaibi Moussa">>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="React × Tailwind — Curriculum E-Commerce">
 <meta property="og:description" content="Parcours pas à pas pour apprendre React et Tailwind en construisant un site e-commerce complet.">
 
+
 <!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="React × Tailwind — Curriculum E-Commerce">
 <meta name="twitter:description" content="Parcours pas à pas pour apprendre React et Tailwind en construisant un site e-commerce complet.">
 
-<title>React × Tailwind — Curriculum E-Commerce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+
 </head>
 <body>
 
@@ -191,50 +194,53 @@
 <section id="pedagogy" class="content-section">
   <div class="module-header">
     <div class="module-badge"><span class="badge-num" style="background:var(--muted)">NOTE</span> Regard critique</div>
-    <h2 class="module-title">Est-ce la meilleure<br>façon <em>d'apprendre ?</em></h2>
-    <p class="module-desc">Ce curriculum repose sur une approche "projet-first". C'est efficace — mais pas parfait. Voici ce que je pense honnêtement de cette méthode, ses forces et ses angles morts.</p>
+    <h2 class="module-title">Comment ce curriculum<br>est <em>conçu.</em></h2>
+    <p class="module-desc">Ce curriculum combine deux approches complémentaires : un projet fil rouge pour donner du sens, et des exercices isolés pour ancrer chaque concept. Voici pourquoi cette structure, et comment en tirer le maximum.</p>
   </div>
 
   <div class="lesson">
-    <h3 class="lesson-title"><span class="lt-num">✓</span> Ce qui est fort dans cette approche</h3>
-    <p>Apprendre en construisant un projet réel résout le problème le plus courant des formations classiques : le <strong>syndrome du tutoriel</strong>. Tu suis des exemples abstraits, tout semble clair sur le moment — mais dès que tu essaies de construire quelque chose seul, tu es bloqué. Le code ne colle à rien de concret dans ta tête.</p>
-    <p>Ici, chaque concept a une raison d'être immédiate. On n'apprend pas <code>useEffect</code> dans le vide — on l'apprend parce qu'on a besoin de charger des produits depuis une API. On n'apprend pas Context parce que c'est dans le programme — on l'apprend parce que le panier est cassé sans ça. Cette causalité est pédagogiquement très puissante.</p>
-    <p>L'autre force : à la fin du parcours, tu as <strong>quelque chose de réel et déployable</strong>. Pas un projet factice "todo list". Un site e-commerce complet, avec de vraies fonctionnalités, que tu peux montrer, étendre, et être fier d'avoir construit.</p>
+    <h3 class="lesson-title"><span class="lt-num">①</span> Le projet e-commerce — le fil rouge qui donne du sens</h3>
+    <p>L'e-commerce n'est pas un prétexte pédagogique. C'est la colonne vertébrale de tout le parcours. Chaque concept appris a une raison d'exister concrète : on n'apprend pas <code>useEffect</code> parce que c'est dans le programme — on l'apprend parce qu'on a besoin de charger des produits depuis une API. On n'apprend pas Context parce que c'est dans le programme — on l'apprend parce que le panier est cassé sans ça.</p>
+    <p>Cette causalité est pédagogiquement très puissante. Elle élimine la question "mais à quoi ça sert ?" qui décourage des milliers d'apprenants dans les formations classiques. Et à la fin, tu as quelque chose de <strong>réel, déployable, montrable</strong> — pas un énième exercice "todo list" qui finit dans un dossier oublié.</p>
   </div>
 
   <div class="lesson">
-    <h3 class="lesson-title"><span class="lt-num">⚠</span> Les limites réelles — sois honnête avec toi-même</h3>
-    <p>Le risque principal d'une approche projet-first, c'est de <strong>copier-coller sans vraiment comprendre</strong>. Le code fonctionne, la page s'affiche, tu passes au module suivant — mais si quelqu'un te demande de reproduire quelque chose de légèrement différent, tu bloques. Ce sentiment de compréhension de surface est trompeur et difficile à détecter sur soi-même.</p>
+    <h3 class="lesson-title"><span class="lt-num">②</span> Les exercices isolés — ce qui ancre vraiment</h3>
+    <p>Le risque principal d'une approche projet-first seule, c'est de <strong>copier-coller sans vraiment comprendre</strong>. Le code fonctionne, la page s'affiche, tu passes au module suivant — mais si on te demande de reproduire quelque chose de légèrement différent dans un autre contexte, tu bloques. Ce sentiment de compréhension de surface est trompeur et difficile à détecter sur soi-même.</p>
+    <p>C'est pourquoi chaque module de ce curriculum se termine par un bloc <strong>Pratique Isolée</strong> — des exercices qui n'ont rien à voir avec l'e-commerce. Un blog, un annuaire, une galerie, un formulaire de contact. Le même concept, un contexte entièrement différent. C'est exactement ça qui révèle si tu as compris le mécanisme ou juste le code de l'exemple.</p>
 
-    <div class="callout warn">
-      <div class="callout-icon">⚠️</div>
+    <div class="callout info">
+      <div class="callout-icon">🔬</div>
       <div class="callout-body">
-        <strong>Le test de la feuille blanche</strong>
-        Après chaque module, ferme le curriculum, ouvre un nouveau fichier vide, et essaie de reconstruire le composant principal du module <em>sans regarder</em>. Si tu bloques après 2 minutes, le concept n'est pas encore ancré — relis avant d'avancer. C'est inconfortable mais c'est le seul vrai test.
+        <strong>Ce que dit la recherche — l'interleaving</strong>
+        La méthode d'apprentissage la plus efficace s'appelle l'<em>interleaving</em> : alterner entre pratique isolée sur un concept précis et intégration dans un projet réel. Ce n'est pas une opinion — c'est ce que montrent des décennies de recherche en sciences cognitives. Ce curriculum est structuré exactement selon ce principe.
       </div>
     </div>
-
-    <p>Deuxième limite : le contexte e-commerce est riche, mais il est aussi <strong>chargé</strong>. Quand on arrive au module Context API, il y a déjà le routing, les props, useState, useEffect dans la tête. Pour certains profils, cette accumulation est motivante. Pour d'autres, elle est écrasante et génère de la confusion entre les concepts.</p>
-    <p>Enfin, ce curriculum manque de <strong>pratique isolée</strong>. Parfois il faut juste faire 20 exercices sur <code>useState</code> seul — incrémenter un compteur, gérer un formulaire, basculer un toggle — sans le bruit du projet autour, pour vraiment ancrer le réflexe avant de l'intégrer.</p>
   </div>
 
   <div class="lesson">
-    <h3 class="lesson-title"><span class="lt-num">→</span> Ce que dit la recherche pédagogique</h3>
-    <p>La méthode d'apprentissage la plus efficace connue s'appelle <strong>l'interleaving</strong> — alterner entre phases de pratique isolée sur un concept précis, et phases d'intégration dans un projet réel. Ce curriculum penche fortement vers l'intégration (ce qui est bien) mais manque de pratique isolée entre les modules (ce qui est le vrai angle mort).</p>
-    <p>Il y a aussi un concept appelé <strong>desirable difficulty</strong> : les méthodes d'apprentissage qui semblent les plus faciles sur le moment (regarder du code, lire des explications) sont en réalité les moins efficaces à long terme. Ce qui ancre vraiment, c'est l'effort de récupération — essayer de reconstruire sans aide, se tromper, corriger. C'est inconfortable. C'est ça qui fonctionne.</p>
+    <h3 class="lesson-title"><span class="lt-num">③</span> Le test de la feuille blanche — le seul vrai indicateur</h3>
+    <p>À la fin de chaque bloc Pratique Isolée, tu trouveras un <strong>test de la feuille blanche</strong>. Le principe est simple : ferme tout, ouvre un fichier vide, et essaie de reconstruire quelque chose en rapport avec le module — sans regarder aucune ressource. Si tu bloques après 2 minutes, le concept n'est pas encore ancré. Relis, dors dessus, et réessaie.</p>
+    <p>Ce test est inconfortable. C'est normal — c'est exactement pour ça qu'il fonctionne. Les méthodes qui semblent les plus faciles sur le moment (lire du code, regarder des explications) sont en réalité les moins efficaces à long terme. Ce qui ancre vraiment, c'est l'effort de récupération : chercher, se tromper, corriger. La difficulté n'est pas un obstacle — c'est le mécanisme même de l'apprentissage.</p>
   </div>
 
   <div class="lesson">
-    <h3 class="lesson-title"><span class="lt-num">★</span> Mon avis final — sans détour</h3>
-    <p>Pour un apprenant <strong>motivé et autonome</strong>, qui va vraiment faire les exercices, tester le code, et appliquer le test de la feuille blanche : ce curriculum est excellent. Le fil rouge e-commerce est la meilleure structure possible pour maintenir la motivation et donner du sens à chaque notion.</p>
-    <p>Pour un <strong>vrai débutant qui bloque facilement</strong> : je rajouterais entre chaque module 3 à 5 mini-exercices déconnectés du projet e-commerce — uniquement focalisés sur le concept du module, dans un fichier vide. Juste pour solidifier avant d'intégrer.</p>
-    <p>Ce que je ne changerais pas : le projet e-commerce comme épine dorsale. C'est la bonne idée centrale. L'apprenant sait toujours où il en est, voit toujours l'objectif final, et comprend toujours pourquoi il apprend ce qu'il apprend. C'est rare dans les curricula de développement web, et c'est précieux.</p>
+    <h3 class="lesson-title"><span class="lt-num">★</span> Comment utiliser ce curriculum</h3>
+    <p>L'ordre recommandé dans chaque module : lis l'explication → code l'exemple toi-même sans copier-coller → fais l'exercice e-commerce → fais les exercices isolés → termine par le test de la feuille blanche. Ne passe au module suivant que si tu passes le test. Ce n'est pas une course — un module bien compris vaut mieux que trois modules survolés.</p>
 
     <div class="callout tip">
       <div class="callout-icon">💡</div>
       <div class="callout-body">
-        <strong>La façon d'utiliser ce curriculum change tout</strong>
-        Lis → Code toi-même sans copier-coller → Teste → Casse quelque chose intentionnellement → Répare → Passe à la suite. Si tu lis sans coder en parallèle, tu perdras 80% de la valeur du parcours. Le curriculum est un guide, pas un spectacle.
+        <strong>Casse les choses volontairement</strong>
+        Après chaque exemple qui fonctionne, introduis une erreur intentionnelle — supprime une prop, mute le state directement, enlève une dépendance du useEffect. Lis le message d'erreur. Comprends ce qui a cassé et pourquoi. C'est cette compréhension des erreurs, pas la lecture du code correct, qui te rendra autonome.
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <strong>Les exercices isolés ne sont pas optionnels</strong>
+        Si tu sautes les blocs Pratique Isolée pour aller plus vite, tu construiras sur du sable. Le projet e-commerce avancera, mais les bases ne seront pas solides. À un moment — souvent au module Context ou useEffect — tout semblera s'effondrer parce que les fondations manquent. Fais-les. Même les plus simples.
       </div>
     </div>
   </div>
