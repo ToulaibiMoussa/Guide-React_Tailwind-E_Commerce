@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<meta name="description" content="Parcours pas à pas pour apprendre React et Tailwind en construisant un site e-commerce complet. Modules, composants, routing, état, Context API et déploiement.">
+<meta name="keywords" content="React Tailwind, e-commerce, tutoriel, Vite, React Router, Context API, développement web">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Toulaibi Moussa">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="React × Tailwind — Curriculum E-Commerce">
+<meta property="og:description" content="Parcours pas à pas pour apprendre React et Tailwind en construisant un site e-commerce complet.">
+
+<!-- Twitter Card -->
+<meta name="twitter:title" content="React × Tailwind — Curriculum E-Commerce">
+<meta name="twitter:description" content="Parcours pas à pas pour apprendre React et Tailwind en construisant un site e-commerce complet.">
+
+<title>React × Tailwind — Curriculum E-Commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- ─── SIDEBAR ─── -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      React × Tailwind
+      <span>Curriculum E-Commerce</span>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Introduction</div>
+    <a href="#hero" class="nav-module active"><span class="mod-num">00</span> Vue d'ensemble</a>
+    <a href="#pedagogy" class="nav-module"><span class="mod-num">→</span> Note pédagogique</a>
+
+    <div class="nav-section-label">Fondamentaux</div>
+    <a href="#m01" class="nav-module"><span class="mod-num">01</span> Environnement &amp; Setup</a>
+    <a href="#m02" class="nav-module"><span class="mod-num">02</span> JSX &amp; Composants</a>
+    <a href="#m03" class="nav-module"><span class="mod-num">03</span> Props &amp; Données</a>
+    <a href="#m04" class="nav-module"><span class="mod-num">04</span> Tailwind — Bases</a>
+    <a href="#m05" class="nav-module"><span class="mod-num">05</span> useState — État Local</a>
+
+    <div class="nav-section-label">Construction du Site</div>
+    <a href="#m06" class="nav-module"><span class="mod-num">06</span> Routing — Navigation</a>
+    <a href="#m07" class="nav-module"><span class="mod-num">07</span> Page d'Accueil</a>
+    <a href="#m08" class="nav-module"><span class="mod-num">08</span> Catalogue Produits</a>
+    <a href="#m09" class="nav-module"><span class="mod-num">09</span> Page Produit</a>
+    <a href="#m10" class="nav-module"><span class="mod-num">10</span> useEffect &amp; Données</a>
+
+    <div class="nav-section-label">Fonctionnalités Avancées</div>
+    <a href="#m11" class="nav-module"><span class="mod-num">11</span> Panier d'Achat</a>
+    <a href="#m12" class="nav-module"><span class="mod-num">12</span> Context API</a>
+    <a href="#m13" class="nav-module"><span class="mod-num">13</span> Authentification</a>
+    <a href="#m14" class="nav-module"><span class="mod-num">14</span> Dashboard Admin</a>
+
+    <div class="nav-section-label">Finalisation</div>
+    <a href="#m15" class="nav-module"><span class="mod-num">15</span> Responsive Design</a>
+    <a href="#m16" class="nav-module"><span class="mod-num">16</span> Optimisation &amp; Déploiement</a>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<main id="main">
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Curriculum Complet · Niveau Débutant → Intermédiaire</div>
+    <h1 class="hero-title">
+      <em>React</em><span class="cross">×</span><em>Tailwind</em><br>
+      Construis un E-Commerce<br>de zéro.
+    </h1>
+    <p class="hero-subtitle">
+      Un parcours d'apprentissage progressif où chaque concept est immédiatement appliqué à la construction d'un vrai site e-commerce — fonctionnel, déployable, extensible.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag accent">React 18</span>
+      <span class="hero-tag accent">Tailwind CSS v4</span>
+      <span class="hero-tag">Vite</span>
+      <span class="hero-tag">React Router v6</span>
+      <span class="hero-tag">Context API</span>
+      <span class="hero-tag">Hooks</span>
+      <span class="hero-tag">Déploiement Vercel</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">16</span>
+        <span class="hero-stat-label">Modules</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">6</span>
+        <span class="hero-stat-label">Fonctionnalités</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">1</span>
+        <span class="hero-stat-label">Projet final</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PARCOURS
+══════════════════════════════════════════ -->
+<section class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">CARTE</span> Parcours d'apprentissage</div>
+    <h2 class="module-title">Du composant de base<br>au <em>site complet.</em></h2>
+    <p class="module-desc">Chaque module construit sur le précédent. Tu ne refais pas des exercices abstraits — tu ajoutes une brique réelle à ton site.</p>
+  </div>
+
+  <div class="progress-map">
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>Setup &amp; Premier Composant <span class="pm-tag react">React</span></h4>
+        <p>Installer Vite, créer App.jsx, comprendre JSX</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>Props, Données &amp; Tailwind Bases <span class="pm-tag both">Les deux</span></h4>
+        <p>Passer des données entre composants, styler avec des classes</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>useState — Interactivité <span class="pm-tag react">React</span></h4>
+        <p>Premier état local : filtres, toggles, compteurs</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>Routing &amp; Navigation <span class="pm-tag react">React</span></h4>
+        <p>React Router, routes dynamiques, navigation entre pages</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>Pages : Accueil → Catalogue → Produit <span class="pm-tag both">Les deux</span></h4>
+        <p>Construire les 3 pages principales avec layout Tailwind</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>useEffect &amp; Fetch API <span class="pm-tag react">React</span></h4>
+        <p>Charger les produits depuis une API externe</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>Panier + Context API <span class="pm-tag react">React</span></h4>
+        <p>État global, ajout/suppression articles, calcul total</p>
+      </div>
+    </div>
+    <div class="pm-item">
+      <div class="pm-dot"></div>
+      <div class="pm-content">
+        <h4>Auth, Admin &amp; Déploiement <span class="pm-tag both">Les deux</span></h4>
+        <p>Formulaires, routes protégées, dashboard, mise en ligne</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     NOTE PÉDAGOGIQUE
+══════════════════════════════════════════ -->
+<section id="pedagogy" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num" style="background:var(--muted)">NOTE</span> Regard critique</div>
+    <h2 class="module-title">Est-ce la meilleure<br>façon <em>d'apprendre ?</em></h2>
+    <p class="module-desc">Ce curriculum repose sur une approche "projet-first". C'est efficace — mais pas parfait. Voici ce que je pense honnêtement de cette méthode, ses forces et ses angles morts.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">✓</span> Ce qui est fort dans cette approche</h3>
+    <p>Apprendre en construisant un projet réel résout le problème le plus courant des formations classiques : le <strong>syndrome du tutoriel</strong>. Tu suis des exemples abstraits, tout semble clair sur le moment — mais dès que tu essaies de construire quelque chose seul, tu es bloqué. Le code ne colle à rien de concret dans ta tête.</p>
+    <p>Ici, chaque concept a une raison d'être immédiate. On n'apprend pas <code>useEffect</code> dans le vide — on l'apprend parce qu'on a besoin de charger des produits depuis une API. On n'apprend pas Context parce que c'est dans le programme — on l'apprend parce que le panier est cassé sans ça. Cette causalité est pédagogiquement très puissante.</p>
+    <p>L'autre force : à la fin du parcours, tu as <strong>quelque chose de réel et déployable</strong>. Pas un projet factice "todo list". Un site e-commerce complet, avec de vraies fonctionnalités, que tu peux montrer, étendre, et être fier d'avoir construit.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">⚠</span> Les limites réelles — sois honnête avec toi-même</h3>
+    <p>Le risque principal d'une approche projet-first, c'est de <strong>copier-coller sans vraiment comprendre</strong>. Le code fonctionne, la page s'affiche, tu passes au module suivant — mais si quelqu'un te demande de reproduire quelque chose de légèrement différent, tu bloques. Ce sentiment de compréhension de surface est trompeur et difficile à détecter sur soi-même.</p>
+
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <strong>Le test de la feuille blanche</strong>
+        Après chaque module, ferme le curriculum, ouvre un nouveau fichier vide, et essaie de reconstruire le composant principal du module <em>sans regarder</em>. Si tu bloques après 2 minutes, le concept n'est pas encore ancré — relis avant d'avancer. C'est inconfortable mais c'est le seul vrai test.
+      </div>
+    </div>
+
+    <p>Deuxième limite : le contexte e-commerce est riche, mais il est aussi <strong>chargé</strong>. Quand on arrive au module Context API, il y a déjà le routing, les props, useState, useEffect dans la tête. Pour certains profils, cette accumulation est motivante. Pour d'autres, elle est écrasante et génère de la confusion entre les concepts.</p>
+    <p>Enfin, ce curriculum manque de <strong>pratique isolée</strong>. Parfois il faut juste faire 20 exercices sur <code>useState</code> seul — incrémenter un compteur, gérer un formulaire, basculer un toggle — sans le bruit du projet autour, pour vraiment ancrer le réflexe avant de l'intégrer.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">→</span> Ce que dit la recherche pédagogique</h3>
+    <p>La méthode d'apprentissage la plus efficace connue s'appelle <strong>l'interleaving</strong> — alterner entre phases de pratique isolée sur un concept précis, et phases d'intégration dans un projet réel. Ce curriculum penche fortement vers l'intégration (ce qui est bien) mais manque de pratique isolée entre les modules (ce qui est le vrai angle mort).</p>
+    <p>Il y a aussi un concept appelé <strong>desirable difficulty</strong> : les méthodes d'apprentissage qui semblent les plus faciles sur le moment (regarder du code, lire des explications) sont en réalité les moins efficaces à long terme. Ce qui ancre vraiment, c'est l'effort de récupération — essayer de reconstruire sans aide, se tromper, corriger. C'est inconfortable. C'est ça qui fonctionne.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">★</span> Mon avis final — sans détour</h3>
+    <p>Pour un apprenant <strong>motivé et autonome</strong>, qui va vraiment faire les exercices, tester le code, et appliquer le test de la feuille blanche : ce curriculum est excellent. Le fil rouge e-commerce est la meilleure structure possible pour maintenir la motivation et donner du sens à chaque notion.</p>
+    <p>Pour un <strong>vrai débutant qui bloque facilement</strong> : je rajouterais entre chaque module 3 à 5 mini-exercices déconnectés du projet e-commerce — uniquement focalisés sur le concept du module, dans un fichier vide. Juste pour solidifier avant d'intégrer.</p>
+    <p>Ce que je ne changerais pas : le projet e-commerce comme épine dorsale. C'est la bonne idée centrale. L'apprenant sait toujours où il en est, voit toujours l'objectif final, et comprend toujours pourquoi il apprend ce qu'il apprend. C'est rare dans les curricula de développement web, et c'est précieux.</p>
+
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <strong>La façon d'utiliser ce curriculum change tout</strong>
+        Lis → Code toi-même sans copier-coller → Teste → Casse quelque chose intentionnellement → Répare → Passe à la suite. Si tu lis sans coder en parallèle, tu perdras 80% de la valeur du parcours. Le curriculum est un guide, pas un spectacle.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 01 — SETUP
+══════════════════════════════════════════ -->
+<section id="m01" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">01</span> Fondamentaux · React</div>
+    <h2 class="module-title">Environnement<br>&amp; <em>Setup du Projet</em></h2>
+    <p class="module-desc">Avant d'écrire du React, on installe les bons outils. Vite remplace Create React App — il est 10× plus rapide et c'est le standard en 2024.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">1.1</span> Créer le projet avec Vite</h3>
+    <p>Vite génère un projet React minimal en quelques secondes. On installe ensuite Tailwind CSS v4 dans ce même projet.</p>
+
+    <div class="callout info">
+      <div class="callout-icon">🆕</div>
+      <div class="callout-body">
+        <strong>Tailwind CSS v4 — ce qui change</strong>
+        Tailwind v4 supprime le fichier <code>tailwind.config.js</code> et les directives <code>@tailwind</code>. Tout se configure désormais directement dans le CSS via <code>@import "tailwindcss"</code> et des variables CSS natives. Résultat : zéro fichier de config à maintenir.
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Terminal</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt"># 1. Créer le projet React avec Vite</span>
+npm create vite@latest mon-ecommerce <span class="op">--</span> <span class="op">--</span>template react
+
+<span class="cmt"># 2. Entrer dans le dossier</span>
+cd mon-ecommerce
+
+<span class="cmt"># 3. Installer les dépendances de base</span>
+npm install
+
+<span class="cmt"># 4. Installer Tailwind CSS v4 + le plugin Vite officiel</span>
+<span class="cmt"># (v4 n'a plus besoin de postcss ni autoprefixer séparément)</span>
+npm install tailwindcss@next @tailwindcss/vite@next
+
+<span class="cmt"># 5. Lancer le serveur de développement</span>
+npm run dev
+<span class="cmt"># → Ouvre http://localhost:5173</span></pre></div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <strong>Pourquoi Vite plutôt que Create React App ?</strong>
+        Vite utilise les ES Modules natifs du navigateur en développement — le rechargement est quasi instantané, même sur de gros projets. CRA est officiellement déprécié.
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">1.2</span> Configurer Tailwind CSS v4</h3>
+    <p>En v4, la configuration se fait en <strong>deux fichiers seulement</strong> : le plugin Vite et une ligne dans le CSS. Fini le <code>tailwind.config.js</code> !</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">vite.config.js — ajouter le plugin Tailwind</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { defineConfig } <span class="kw">from</span> <span class="str">'vite'</span>
+<span class="kw">import</span> react <span class="kw">from</span> <span class="str">'@vitejs/plugin-react'</span>
+<span class="kw">import</span> tailwindcss <span class="kw">from</span> <span class="str">'@tailwindcss/vite'</span>  <span class="cmt">// ← nouveau en v4</span>
+
+<span class="kw">export default</span> <span class="fn">defineConfig</span>({
+  plugins: [
+    react(),
+    <span class="fn">tailwindcss</span>(),  <span class="cmt">// ← s'intègre directement dans Vite</span>
+  ],
+})</pre></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/index.css — une seule ligne suffit</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">/* En v4 : une seule ligne remplace les 3 directives @tailwind */</span>
+<span class="cmt">/* Plus de @tailwind base / components / utilities */</span>
+@import <span class="str">"tailwindcss"</span>;
+
+<span class="cmt">/* Tes styles custom viennent ensuite normalement */</span></pre></div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <strong>Supprime tailwind.config.js s'il existe</strong>
+        En v4, ce fichier n'est plus utilisé. La détection des fichiers est automatique — Tailwind v4 scanne lui-même tous les fichiers du projet. Tu n'as plus à lister les chemins dans <code>content: []</code>.
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">1.3</span> Structure du projet e-commerce</h3>
+    <p>On organise le projet dès le début avec une structure claire. Chaque dossier a un rôle précis.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Structure du projet</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre>mon-ecommerce/
+├── public/
+│   └── images/          <span class="cmt">← Images statiques (logo, etc.)</span>
+├── src/
+│   ├── assets/          <span class="cmt">← Fonts, icônes importés en JS</span>
+│   ├── components/      <span class="cmt">← Composants réutilisables</span>
+│   │   ├── ui/          <span class="cmt">← Boutons, inputs, modals...</span>
+│   │   └── layout/      <span class="cmt">← Navbar, Footer, Layout</span>
+│   ├── pages/           <span class="cmt">← Une page = un fichier</span>
+│   │   ├── Home.jsx
+│   │   ├── Catalog.jsx
+│   │   ├── Product.jsx
+│   │   ├── Cart.jsx
+│   │   ├── Login.jsx
+│   │   └── Admin.jsx
+│   ├── context/         <span class="cmt">← État global (panier, auth)</span>
+│   ├── hooks/           <span class="cmt">← Hooks personnalisés</span>
+│   ├── data/            <span class="cmt">← Données mock en attendant l'API</span>
+│   ├── App.jsx          <span class="cmt">← Composant racine, routes</span>
+│   └── main.jsx         <span class="cmt">← Point d'entrée (ne pas toucher)</span>
+
+└── package.json</pre></div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <strong>Convention de nommage</strong>
+        Les fichiers de composants React commencent par une <strong>majuscule</strong> : <code>ProductCard.jsx</code>, pas <code>productCard.jsx</code>. C'est obligatoire — React distingue les composants (majuscule) des éléments HTML natifs (minuscule).
+      </div>
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 01</span>
+      <h4>Initialise et explore ton projet</h4>
+    </div>
+    <ul>
+      <li>Crée le projet avec Vite et installe Tailwind CSS v4 (<code>@tailwindcss/vite</code>)</li>
+      <li>Configure le plugin dans <code>vite.config.js</code> et ajoute <code>@import "tailwindcss"</code> dans <code>index.css</code></li>
+      <li>Crée tous les dossiers de la structure ci-dessus</li>
+      <li>Dans <code>App.jsx</code>, remplace le contenu par <code>&lt;h1 className="text-3xl font-bold text-blue-500"&gt;Mon E-Commerce&lt;/h1&gt;</code></li>
+      <li>Vérifie que le texte est bleu et en gras dans le navigateur — si oui, Tailwind v4 fonctionne</li>
+      <li>Explore les fichiers générés : regarde ce que contient <code>main.jsx</code></li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Maîtriser l'environnement</h4>
+    </div>
+    <p class="isolated-desc">Ces exercices n'ont rien à voir avec l'e-commerce — leur seul but est d'ancrer les réflexes de base avant de construire quoi que ce soit.</p>
+    <ul>
+      <li>Crée un 2ème projet Vite from scratch, <strong>de mémoire</strong>, sans regarder les étapes. Recommence jusqu'à le faire sans erreur.</li>
+      <li>Dans <code>main.jsx</code> : identifie la ligne qui "monte" React dans le DOM. Cherche <code>getElementById('root')</code> dans le HTML — vois où il est défini.</li>
+      <li>Supprime volontairement le <code>@import "tailwindcss"</code> de <code>index.css</code>, observe ce qui casse, remets-le. Comprendre ce qui casse = comprendre à quoi ça sert.</li>
+      <li>Ajoute une classe Tailwind inventée (<code>className="bg-unicorn-500"</code>) — observe que rien ne se passe. Comprends pourquoi Tailwind génère uniquement les classes que tu utilises réellement.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Ferme tout, ouvre un terminal vide. Crée un projet React + Tailwind v4 complet de mémoire en moins de 3 minutes. Si tu bloques, relis le module et réessaie demain.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 02 — JSX & COMPOSANTS
+══════════════════════════════════════════ -->
+<section id="m02" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">02</span> Fondamentaux · React</div>
+    <h2 class="module-title">JSX &amp;<br><em>Composants</em></h2>
+    <p class="module-desc">Un composant React, c'est simplement une fonction JavaScript qui retourne du HTML (qu'on appelle JSX). C'est la brique de base de tout ce qu'on va construire.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">2.1</span> Qu'est-ce que le JSX ?</h3>
+    <p>Le JSX te permet d'écrire du HTML directement dans JavaScript. Sous le capot, React le transforme en appels <code>React.createElement()</code>, mais tu n'as jamais besoin de voir ça.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Comparaison JSX vs JavaScript pur</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">// ❌ Sans JSX (personne n'écrit ça)</span>
+<span class="kw">const</span> element = React.createElement(
+  <span class="str">'div'</span>,
+  { className: <span class="str">'card'</span> },
+  React.createElement(<span class="str">'h2'</span>, null, <span class="str">'Produit'</span>)
+);
+
+<span class="cmt">// ✅ Avec JSX (ce qu'on écrit vraiment)</span>
+<span class="kw">const</span> element = (
+  <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"card"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h2&gt;</span>Produit<span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+);</pre></div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <strong>class → className</strong>
+        En JSX, l'attribut HTML <code>class</code> s'écrit <code>className</code>. Pourquoi ? Parce que <code>class</code> est un mot réservé en JavaScript. C'est l'une des rares différences avec le HTML normal.
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">2.2</span> Créer un composant — ProductCard</h3>
+    <p>On commence directement par quelque chose d'utile pour notre e-commerce : une carte produit. C'est le composant qu'on utilisera partout.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/components/ProductCard.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">// Un composant = une fonction JavaScript qui retourne du JSX</span>
+<span class="cmt">// La fonction doit commencer par une MAJUSCULE</span>
+<span class="kw">function</span> <span class="fn">ProductCard</span>() {
+  <span class="kw">return</span> (
+    <span class="cmt">// Le JSX doit avoir UN seul élément racine</span>
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"border p-4 rounded-lg"</span><span class="tag">&gt;</span>
+
+      <span class="cmt">/* Image du produit */</span>
+      <span class="tag">&lt;img</span>
+        <span class="atr">src</span>=<span class="str">"https://via.placeholder.com/200"</span>
+        <span class="atr">alt</span>=<span class="str">"Produit"</span>
+        <span class="atr">className</span>=<span class="str">"w-full h-48 object-cover rounded"</span>
+      <span class="tag">/&gt;</span>  <span class="cmt">{/* Les balises auto-fermantes doivent avoir /&gt; */}</span>
+
+      <span class="cmt">/* Nom et prix */</span>
+      <span class="tag">&lt;h3</span> <span class="atr">className</span>=<span class="str">"mt-2 font-semibold"</span><span class="tag">&gt;</span>Nom du produit<span class="tag">&lt;/h3&gt;</span>
+      <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-gray-500"</span><span class="tag">&gt;</span>29,99 €<span class="tag">&lt;/p&gt;</span>
+
+      <span class="cmt">/* Bouton d'ajout au panier */</span>
+      <span class="tag">&lt;button</span> <span class="atr">className</span>=<span class="str">"mt-3 w-full bg-blue-600 text-white py-2 rounded"</span><span class="tag">&gt;</span>
+        Ajouter au panier
+      <span class="tag">&lt;/button&gt;</span>
+
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="cmt">// IMPORTANT : toujours exporter le composant pour pouvoir l'importer ailleurs</span>
+<span class="kw">export default</span> ProductCard;</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">2.3</span> Utiliser un composant + Expressions JavaScript</h3>
+    <p>Pour afficher ton composant, tu l'utilises comme une balise HTML. Pour injecter des valeurs dynamiques dans le JSX, tu utilises des accolades <code>{}</code>.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/App.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">// Importer le composant depuis son fichier</span>
+<span class="kw">import</span> ProductCard <span class="kw">from</span> <span class="str">'./components/ProductCard'</span>
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="cmt">// On peut définir des variables JS normalement</span>
+  <span class="kw">const</span> titre = <span class="str">"Mon E-Commerce"</span>
+  <span class="kw">const</span> annee = <span class="kw">new</span> Date().<span class="fn">getFullYear</span>()
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"min-h-screen bg-gray-50 p-8"</span><span class="tag">&gt;</span>
+
+      <span class="cmt">{/* Les accolades {} exécutent du JS dans le JSX */}</span>
+      <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-2xl font-bold mb-8"</span><span class="tag">&gt;</span>{ titre }<span class="tag">&lt;/h1&gt;</span>
+      <span class="tag">&lt;p&gt;</span>© { annee }<span class="tag">&lt;/p&gt;</span>
+
+      <span class="cmt">{/* Utiliser le composant comme une balise */}</span>
+      <span class="tag">&lt;ProductCard</span> <span class="tag">/&gt;</span>
+
+      <span class="cmt">{/* On peut l'utiliser plusieurs fois */}</span>
+      <span class="tag">&lt;ProductCard</span> <span class="tag">/&gt;</span>
+      <span class="tag">&lt;ProductCard</span> <span class="tag">/&gt;</span>
+
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> App</pre></div>
+    </div>
+  </div>
+
+  <div class="pitfalls">
+    <h4>⚡ Pièges courants</h4>
+    <div class="pitfall-item">
+      <span class="pi-bad">❌ return &lt;div&gt;...&lt;/div&gt;&lt;p&gt;Texte&lt;/p&gt;</span>
+      <span class="pi-why">Le JSX ne peut retourner qu'un seul élément racine. Utilise un <code>&lt;div&gt;</code> englobant, ou un Fragment React : <code>&lt;&gt;...&lt;/&gt;</code></span>
+    </div>
+    <div class="pitfall-item">
+      <span class="pi-bad">❌ &lt;img src="..." alt="..."&gt;</span>
+      <span class="pi-why">En JSX, toutes les balises doivent être fermées. Écris <code>&lt;img src="..." alt="..." /&gt;</code></span>
+    </div>
+    <div class="pitfall-item">
+      <span class="pi-bad">❌ &lt;div class="..."&gt;</span>
+      <span class="pi-why">Utilise <code>className</code> au lieu de <code>class</code> en JSX. De même : <code>htmlFor</code> au lieu de <code>for</code></span>
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 02</span>
+      <h4>Crée tes premiers composants</h4>
+    </div>
+    <ul>
+      <li>Crée un composant <code>Navbar.jsx</code> avec le logo et un lien "Panier" (statique pour l'instant)</li>
+      <li>Crée un composant <code>Footer.jsx</code> avec le nom du site et l'année courante (<code>new Date().getFullYear()</code>)</li>
+      <li>Dans <code>App.jsx</code>, importe et affiche Navbar, 3× ProductCard et Footer</li>
+      <li>Bonus : affiche une grille de 3 cartes côte à côte avec <code>&lt;div className="grid grid-cols-3 gap-4"&gt;</code></li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>JSX &amp; Composants — feuille blanche</h4>
+    </div>
+    <p class="isolated-desc">Ces exercices se font dans un fichier séparé, sans rapport avec l'e-commerce. Objectif : maîtriser JSX seul avant de l'intégrer dans le projet.</p>
+    <ul>
+      <li><strong>Carte de profil :</strong> crée un composant <code>ProfileCard</code> qui affiche un avatar (emoji ou img), un prénom, un métier, et un bouton "Suivre". Tout statique, pas de props encore.</li>
+      <li><strong>Badge de notification :</strong> crée un composant <code>Badge</code> qui affiche un texte dans un rectangle coloré. Essaie sans regarder comment gérer les balises auto-fermantes.</li>
+      <li><strong>Erreur volontaire :</strong> écris <code>return &lt;div&gt;&lt;/div&gt;&lt;p&gt;texte&lt;/p&gt;</code> sans élément racine unique — lis l'erreur, comprends-la, corrige avec un Fragment <code>&lt;&gt;&lt;/&gt;</code>.</li>
+      <li><strong>Expressions JS :</strong> dans un composant, affiche : la date du jour formatée, un calcul (ex: <code>42 * 19</code>), et une chaîne en majuscules avec <code>.toUpperCase()</code> — tout dans des <code>{}</code> dans le JSX.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un composant <code>MovieCard</code> avec poster, titre, année et genre. Importe-le dans App.jsx et affiche-le 4 fois. Chronomètre-toi — moins de 5 min = bon signe.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 03 — PROPS
+══════════════════════════════════════════ -->
+<section id="m03" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">03</span> Fondamentaux · React</div>
+    <h2 class="module-title">Props &amp;<br><em>Données Dynamiques</em></h2>
+    <p class="module-desc">Les props permettent de passer des données à un composant. Grâce aux props, notre <code>ProductCard</code> ne sera plus statique — elle pourra afficher n'importe quel produit.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">3.1</span> Passer et recevoir des props</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/components/ProductCard.jsx — avec props</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">// Les props arrivent comme un objet en premier argument
+// On les "destructure" directement pour plus de clarté</span>
+<span class="kw">function</span> <span class="fn">ProductCard</span>({ name, price, image, category }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow"</span><span class="tag">&gt;</span>
+
+      <span class="cmt">{/* On affiche les valeurs reçues via les props */}</span>
+      <span class="tag">&lt;img</span>
+        <span class="atr">src</span>={ image }
+        <span class="atr">alt</span>={ name }
+        <span class="atr">className</span>=<span class="str">"w-full h-52 object-cover"</span>
+      <span class="tag">/&gt;</span>
+
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"p-4"</span><span class="tag">&gt;</span>
+        <span class="cmt">{/* Badge catégorie */}</span>
+        <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-xs text-blue-600 uppercase tracking-wide font-medium"</span><span class="tag">&gt;</span>
+          { category }
+        <span class="tag">&lt;/span&gt;</span>
+
+        <span class="tag">&lt;h3</span> <span class="atr">className</span>=<span class="str">"mt-1 font-semibold text-gray-900 text-lg"</span><span class="tag">&gt;</span>
+          { name }
+        <span class="tag">&lt;/h3&gt;</span>
+
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"mt-3 flex items-center justify-between"</span><span class="tag">&gt;</span>
+          <span class="cmt">{/* Formater le prix en euros */}</span>
+          <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-xl font-bold text-gray-900"</span><span class="tag">&gt;</span>
+            { price.<span class="fn">toFixed</span>(<span class="num">2</span>) } €
+          <span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;button</span> <span class="atr">className</span>=<span class="str">"bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"</span><span class="tag">&gt;</span>
+            Ajouter
+          <span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="kw">export default</span> ProductCard;</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">3.2</span> Données mock + rendu de liste</h3>
+    <p>On crée un fichier de données de test pour simuler une vraie API. Le rendu de liste utilise <code>.map()</code> — c'est fondamental en React.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/data/products.js</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">// Données mock — on les remplacera par une vraie API au module 10</span>
+<span class="kw">export const</span> products = [
+  {
+    id: <span class="num">1</span>,
+    name: <span class="str">"Chaise Scandinave"</span>,
+    price: <span class="num">149.99</span>,
+    image: <span class="str">"https://images.unsplash.com/photo-1503602642458-232111445657?w=400"</span>,
+    category: <span class="str">"Mobilier"</span>,
+    description: <span class="str">"Chaise en bois naturel, design épuré."</span>,
+    stock: <span class="num">15</span>
+  },
+  {
+    id: <span class="num">2</span>,
+    name: <span class="str">"Lampe Industrielle"</span>,
+    price: <span class="num">89.99</span>,
+    image: <span class="str">"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400"</span>,
+    category: <span class="str">"Luminaire"</span>,
+    description: <span class="str">"Métal brossé, ampoule Edison incluse."</span>,
+    stock: <span class="num">8</span>
+  },
+  {
+    id: <span class="num">3</span>,
+    name: <span class="str">"Vase en Céramique"</span>,
+    price: <span class="num">34.90</span>,
+    image: <span class="str">"https://images.unsplash.com/photo-1578500351865-d6c3706f46bc?w=400"</span>,
+    category: <span class="str">"Décoration"</span>,
+    description: <span class="str">"Fabriqué à la main, couleurs naturelles."</span>,
+    stock: <span class="num">0</span>  <span class="cmt">// Rupture de stock</span>
+  },
+  <span class="cmt">// Ajouter d'autres produits...</span>
+];</pre></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/pages/Catalog.jsx — rendu de liste</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { products } <span class="kw">from</span> <span class="str">'../data/products'</span>
+<span class="kw">import</span> ProductCard <span class="kw">from</span> <span class="str">'../components/ProductCard'</span>
+
+<span class="kw">function</span> <span class="fn">Catalog</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-7xl mx-auto px-4 py-8"</span><span class="tag">&gt;</span>
+
+      <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-3xl font-bold mb-8"</span><span class="tag">&gt;</span>Nos Produits<span class="tag">&lt;/h1&gt;</span>
+
+      <span class="cmt">{/* .map() transforme chaque produit en composant JSX */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"</span><span class="tag">&gt;</span>
+        { products.<span class="fn">map</span>(product <span class="op">=&gt;</span> (
+          <span class="cmt">{/* La prop "key" est obligatoire — React l'utilise en interne */}</span>
+          <span class="tag">&lt;ProductCard</span>
+            <span class="atr">key</span>={ product.id }
+            <span class="atr">name</span>={ product.name }
+            <span class="atr">price</span>={ product.price }
+            <span class="atr">image</span>={ product.image }
+            <span class="atr">category</span>={ product.category }
+          <span class="tag">/&gt;</span>
+        ))}
+      <span class="tag">&lt;/div&gt;</span>
+
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Catalog</pre></div>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-icon">🔑</div>
+      <div class="callout-body">
+        <strong>La prop key est obligatoire dans les listes</strong>
+        Quand tu utilises <code>.map()</code>, React a besoin d'un identifiant unique par élément pour optimiser les mises à jour. Utilise toujours <code>key={item.id}</code>. N'utilise jamais l'index du tableau comme key si l'ordre peut changer.
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">3.3</span> Rendu conditionnel</h3>
+    <p>Afficher ou masquer des éléments selon une condition — comme la badge "Rupture de stock".</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Rendu conditionnel dans ProductCard</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">function</span> <span class="fn">ProductCard</span>({ name, price, image, category, stock }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"..."</span><span class="tag">&gt;</span>
+
+      <span class="cmt">{/* Méthode 1 : opérateur ternaire (condition ? si vrai : si faux) */}</span>
+      <span class="tag">&lt;img</span>
+        <span class="atr">src</span>={ image }
+        <span class="atr">className</span>={ stock === <span class="num">0</span> ? <span class="str">"opacity-50 grayscale"</span> : <span class="str">"opacity-100"</span> }
+      <span class="tag">/&gt;</span>
+
+      <span class="cmt">{/* Méthode 2 : && (affiche seulement si la condition est vraie) */}</span>
+      { stock === <span class="num">0</span> <span class="op">&amp;&amp;</span> (
+        <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"bg-red-100 text-red-600 text-xs px-2 py-1 rounded"</span><span class="tag">&gt;</span>
+          Rupture de stock
+        <span class="tag">&lt;/span&gt;</span>
+      )}
+
+      <span class="cmt">{/* Désactiver le bouton si stock = 0 */}</span>
+      <span class="tag">&lt;button</span>
+        <span class="atr">disabled</span>={ stock === <span class="num">0</span> }
+        <span class="atr">className</span>={ stock === <span class="num">0</span>
+          ? <span class="str">"w-full py-2 bg-gray-200 text-gray-400 rounded cursor-not-allowed"</span>
+          : <span class="str">"w-full py-2 bg-blue-600 text-white rounded hover:bg-blue-700"</span>
+        }
+      <span class="tag">&gt;</span>
+        { stock === <span class="num">0</span> ? <span class="str">"Indisponible"</span> : <span class="str">"Ajouter au panier"</span> }
+      <span class="tag">&lt;/button&gt;</span>
+
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 03</span>
+      <h4>Catalogue dynamique complet</h4>
+    </div>
+    <ul>
+      <li>Ajoute au moins 6 produits dans <code>products.js</code> avec différentes catégories</li>
+      <li>Mets à jour <code>ProductCard</code> pour recevoir et afficher toutes les props</li>
+      <li>Ajoute un badge coloré pour la catégorie (couleur différente par catégorie avec un ternaire)</li>
+      <li>Affiche une étoile ⭐ si le produit a un champ <code>featured: true</code></li>
+      <li>Bonus : passe l'objet produit entier comme prop plutôt que chaque champ séparément : <code>&lt;ProductCard product={product} /&gt;</code></li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Props, listes &amp; rendu conditionnel</h4>
+    </div>
+    <p class="isolated-desc">Exercices déconnectés du projet. Chacun cible un mécanisme précis — fais-les dans un fichier <code>Sandbox.jsx</code> temporaire.</p>
+    <ul>
+      <li><strong>Composant <code>Greeting</code> :</strong> reçoit une prop <code>name</code> et affiche "Bonjour, [name] !" Si <code>name</code> est absent, affiche "Bonjour, visiteur !" (valeur par défaut avec <code>= 'visiteur'</code> dans la destructuration).</li>
+      <li><strong>Composant <code>Tag</code> :</strong> reçoit <code>label</code> et <code>color</code> ('green', 'red', 'blue'). Affiche un badge coloré différemment selon la couleur. Utilise un ternaire imbriqué ou un objet de mapping <code>{'green': 'bg-green-100 text-green-700', ...}</code>.</li>
+      <li><strong>Liste de films :</strong> crée un tableau de 5 films (titre, année, vu: true/false). Affiche la liste avec <code>.map()</code>. Ajoute une coche ✓ si <code>vu === true</code>. Affiche en gris les films non vus.</li>
+      <li><strong>Props drilling :</strong> crée 3 composants imbriqués — <code>Page → Section → Item</code>. Passe une prop <code>theme="dark"</code> depuis Page jusqu'à Item. Ressens pourquoi c'est pénible — ça justifiera Context plus tard.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un composant <code>UserList</code> qui reçoit un tableau d'utilisateurs en prop et les affiche avec <code>.map()</code>. Chaque utilisateur a un nom, un rôle, et un booléen <code>actif</code>. Affiche "(inactif)" en rouge si <code>actif === false</code>.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 04 — TAILWIND BASES
+══════════════════════════════════════════ -->
+<section id="m04" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">04</span> Fondamentaux · Tailwind CSS</div>
+    <h2 class="module-title">Tailwind CSS —<br><em>Classes Utilitaires</em></h2>
+    <p class="module-desc">Tailwind ne fournit pas de composants pré-faits. Il te donne des centaines de classes atomiques que tu combines pour créer n'importe quel design, directement dans ton JSX. En v4, les classes fonctionnent pareil — seule l'installation et la config changent.</p>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">🆕</div>
+    <div class="callout-body">
+      <strong>Ce qui change en v4 vs v3 (pour les classes)</strong>
+      Les classes utilitaires que tu écriras dans ce module sont <strong>identiques</strong> entre v3 et v4. La différence principale : en v4, <code>border</code> seul ne suffit plus — il faut <code>border border-gray-200</code> (la couleur doit être explicite). Et <code>ring</code> a son propre token séparé de <code>border</code>.
+    </div>
+  </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">4.1</span> La logique des classes utilitaires</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Classe Tailwind</th>
+            <th>CSS équivalent</th>
+            <th>Usage dans le projet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>p-4</td><td>padding: 1rem</td><td>Espacement interne cartes</td></tr>
+          <tr><td>mt-2</td><td>margin-top: 0.5rem</td><td>Espacement vertical</td></tr>
+          <tr><td>flex items-center</td><td>display:flex; align-items:center</td><td>Navbar, flex layouts</td></tr>
+          <tr><td>grid grid-cols-3 gap-6</td><td>display:grid; grid-template-columns:repeat(3,1fr)</td><td>Grille catalogue</td></tr>
+          <tr><td>text-xl font-bold</td><td>font-size:1.25rem; font-weight:700</td><td>Titres produits</td></tr>
+          <tr><td>bg-blue-600 text-white</td><td>background-color:#2563eb; color:#fff</td><td>Boutons primaires</td></tr>
+          <tr><td>rounded-lg shadow-md</td><td>border-radius:0.5rem; box-shadow:...</td><td>Cartes produits</td></tr>
+          <tr><td>hover:bg-blue-700</td><td>:hover { background-color:#1d4ed8 }</td><td>États interactifs</td></tr>
+          <tr><td>sm:grid-cols-2</td><td>@media(min-width:640px) {...}</td><td>Responsive</td></tr>
+          <tr><td>w-full max-w-7xl mx-auto</td><td>width:100%; max-width:80rem; margin:auto</td><td>Conteneur centré</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">4.2</span> Navbar complète</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/components/layout/Navbar.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">function</span> <span class="fn">Navbar</span>() {
+  <span class="kw">return</span> (
+    <span class="cmt">{/* sticky top-0 : reste collé en haut lors du scroll */}</span>
+    <span class="cmt">{/* z-50 : passe par-dessus le reste du contenu */}</span>
+    <span class="cmt">{/* shadow-sm : légère ombre pour séparer visuellement */}</span>
+    <span class="tag">&lt;nav</span> <span class="atr">className</span>=<span class="str">"sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm"</span><span class="tag">&gt;</span>
+      <span class="cmt">{/* Conteneur : largeur max + centré horizontalement */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"</span><span class="tag">&gt;</span>
+        <span class="cmt">{/* Flex row, centré verticalement, espace entre éléments */}</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex items-center justify-between h-16"</span><span class="tag">&gt;</span>
+
+          <span class="cmt">{/* Logo */}</span>
+          <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="str">"/"</span> <span class="atr">className</span>=<span class="str">"text-xl font-bold text-gray-900 tracking-tight"</span><span class="tag">&gt;</span>
+            Déco<span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-blue-600"</span><span class="tag">&gt;</span>Shop<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;/a&gt;</span>
+
+          <span class="cmt">{/* Liens de navigation — hidden sur mobile, flex sur md+ */}</span>
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"hidden md:flex items-center gap-8"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="str">"/catalog"</span> <span class="atr">className</span>=<span class="str">"text-gray-600 hover:text-gray-900 text-sm font-medium transition-colors"</span><span class="tag">&gt;</span>
+              Catalogue
+            <span class="tag">&lt;/a&gt;</span>
+            <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="str">"/catalog?cat=nouveautes"</span> <span class="atr">className</span>=<span class="str">"text-gray-600 hover:text-gray-900 text-sm font-medium transition-colors"</span><span class="tag">&gt;</span>
+              Nouveautés
+            <span class="tag">&lt;/a&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="cmt">{/* Actions : panier + compte */}</span>
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex items-center gap-3"</span><span class="tag">&gt;</span>
+
+            <span class="cmt">{/* Bouton panier avec badge nombre d'articles */}</span>
+            <span class="tag">&lt;button</span> <span class="atr">className</span>=<span class="str">"relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"</span><span class="tag">&gt;</span>
+              🛒
+              <span class="cmt">{/* Badge : positionné en absolu par rapport au bouton */}</span>
+              <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"absolute -top-1 -right-1 bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold"</span><span class="tag">&gt;</span>
+                3
+              <span class="tag">&lt;/span&gt;</span>
+            <span class="tag">&lt;/button&gt;</span>
+
+            <span class="tag">&lt;a</span> <span class="atr">href</span>=<span class="str">"/login"</span>
+              <span class="atr">className</span>=<span class="str">"hidden md:block bg-gray-900 text-white text-sm px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors"</span><span class="tag">&gt;</span>
+              Connexion
+            <span class="tag">&lt;/a&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+        <span class="tag">&lt;/div&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Navbar</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">4.3</span> Personnaliser Tailwind v4 — variables CSS</h3>
+    <p>En v4, la personnalisation se fait <strong>directement dans le CSS</strong> avec <code>@theme</code> — pas de fichier <code>tailwind.config.js</code>. Tailwind génère automatiquement les classes utilitaires correspondantes.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/index.css — thème personnalisé v4</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre>@import <span class="str">"tailwindcss"</span>;
+
+<span class="cmt">/* @theme : définit tes tokens de design custom
+   Tailwind génère automatiquement les classes utilitaires :
+   --color-brand → bg-brand, text-brand, border-brand...
+   --font-display → font-display
+   --spacing-18  → p-18, m-18, gap-18... */</span>
+@theme {
+  <span class="cmt">/* Couleurs custom */</span>
+  --color-brand-50:  <span class="str">#eff6ff</span>;
+  --color-brand-100: <span class="str">#dbeafe</span>;
+  --color-brand-500: <span class="str">#3b82f6</span>;
+  --color-brand-600: <span class="str">#2563eb</span>;  <span class="cmt">/* → bg-brand-600, text-brand-600... */</span>
+  --color-brand-700: <span class="str">#1d4ed8</span>;
+
+  <span class="cmt">/* Tu peux aussi redéfinir les couleurs existantes */</span>
+  --color-primary: <span class="str">#2563eb</span>;     <span class="cmt">/* → bg-primary, text-primary... */</span>
+  --color-secondary: <span class="str">#f59e0b</span>;
+
+  <span class="cmt">/* Polices custom */</span>
+  --font-sans: <span class="str">'Inter'</span>, system-ui, sans-serif;
+  --font-display: <span class="str">'Playfair Display'</span>, serif;  <span class="cmt">/* → font-display */</span>
+
+  <span class="cmt">/* Espacements custom */</span>
+  --spacing-18: <span class="str">4.5rem</span>;   <span class="cmt">/* → p-18, mt-18, w-18... */</span>
+  --spacing-128: <span class="str">32rem</span>;
+}
+
+<span class="cmt">/* Usage dans les composants JSX :
+   &lt;h1 className="font-display text-brand-600"&gt;
+   &lt;div className="bg-primary text-white p-18"&gt; */</span></pre></div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <strong>Classes arbitraires — toujours disponibles</strong>
+        Pour une valeur unique qui ne mérite pas un token, utilise la syntaxe arbitraire : <code>w-[372px]</code>, <code>bg-[#f3a]</code>, <code>mt-[calc(100vh-4rem)]</code>. Ça existait en v3, ça fonctionne pareil en v4.
+      </div>
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 04</span>
+      <h4>Stylise le layout complet</h4>
+    </div>
+    <ul>
+      <li>Finalise la Navbar avec un vrai design (logo, liens, icône panier)</li>
+      <li>Crée un composant <code>Footer.jsx</code> avec 3 colonnes : logo+desc, liens rapides, newsletter</li>
+      <li>Crée un composant <code>Layout.jsx</code> qui englobe Navbar + contenu + Footer</li>
+      <li>Personnalise les couleurs dans <code>index.css</code> avec <code>@theme { --color-brand-600: ... }</code></li>
+      <li>Bonus : ajoute un <code>HeroBanner.jsx</code> avec image de fond, titre et bouton CTA</li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Tailwind — classes utilitaires</h4>
+    </div>
+    <p class="isolated-desc">L'objectif est de développer un réflexe : penser en classes Tailwind sans chercher dans la doc. Fais ces exercices dans un fichier HTML statique ou dans un composant vide.</p>
+    <ul>
+      <li><strong>Reproduis sans regarder :</strong> un bouton bleu avec texte blanc, coins arrondis, padding horizontal et vertical, qui devient bleu foncé au hover. Écris les classes de mémoire, vérifie ensuite.</li>
+      <li><strong>Flexbox pur :</strong> sans aucune propriété CSS custom, centre un bloc de 200×200px au milieu de l'écran (horizontalement ET verticalement) avec uniquement des classes Tailwind.</li>
+      <li><strong>Carte de recette :</strong> image en haut, titre, temps de préparation, difficulté (badge coloré), description courte, bouton. Utilise uniquement Tailwind, zéro CSS custom.</li>
+      <li><strong>Responsive rapide :</strong> une div qui prend <code>w-full</code> sur mobile, <code>w-1/2</code> sur tablette, <code>w-1/3</code> sur desktop. Redimensionne la fenêtre pour vérifier.</li>
+      <li><strong>Dark mode manuel :</strong> crée deux versions d'une même carte — une claire, une sombre — avec les mêmes classes mais différentes couleurs. Compare le résultat.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder la doc ni l'historique : stylise une page de profil complète (avatar rond, nom, bio, 3 stats en ligne, bouton "Contacter") en Tailwind seul. Chronomètre — objectif : moins de 15 min.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 05 — useState
+══════════════════════════════════════════ -->
+<section id="m05" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">05</span> Fondamentaux · React Hooks</div>
+    <h2 class="module-title">useState —<br><em>L'État Local</em></h2>
+    <p class="module-desc">L'état, c'est une valeur qui change au fil du temps et qui doit provoquer un re-rendu du composant. <code>useState</code> est le hook le plus fondamental de React.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">5.1</span> Comprendre useState</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Anatomie de useState</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="kw">function</span> <span class="fn">MonComposant</span>() {
+  <span class="cmt">// useState retourne un tableau de 2 éléments :</span>
+  <span class="cmt">// [valeurActuelle, fonctionPourLaModifier]</span>
+  <span class="cmt">//</span>
+  <span class="cmt">// 0 = valeur initiale</span>
+  <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>)
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;p&gt;</span>Valeur : { count }<span class="tag">&lt;/p&gt;</span>
+
+      <span class="cmt">{/* Appeler setCount() modifie l'état ET re-rend le composant */}</span>
+      <span class="tag">&lt;button</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setCount</span>(count + <span class="num">1</span>) }<span class="tag">&gt;</span>
+        Incrémenter
+      <span class="tag">&lt;/button&gt;</span>
+
+      <span class="cmt">{/* Réinitialiser */}</span>
+      <span class="tag">&lt;button</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setCount</span>(<span class="num">0</span>) }<span class="tag">&gt;</span>
+        Reset
+      <span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="cmt">// ⚠️ RÈGLE CRITIQUE : Ne JAMAIS modifier l'état directement</span>
+<span class="cmt">// ❌ count = count + 1      → React ne détecte pas le changement</span>
+<span class="cmt">// ✅ setCount(count + 1)   → React re-rend le composant</span></pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">5.2</span> Filtres du catalogue — useState en action</h3>
+    <p>On ajoute des filtres par catégorie dans le catalogue. L'état stocke la catégorie sélectionnée, et le rendu filtre les produits en conséquence.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/pages/Catalog.jsx — avec filtres</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { products } <span class="kw">from</span> <span class="str">'../data/products'</span>
+<span class="kw">import</span> ProductCard <span class="kw">from</span> <span class="str">'../components/ProductCard'</span>
+
+<span class="kw">function</span> <span class="fn">Catalog</span>() {
+  <span class="cmt">// État : catégorie sélectionnée. 'all' = tout afficher</span>
+  <span class="kw">const</span> [activeCategory, setActiveCategory] = <span class="fn">useState</span>(<span class="str">'all'</span>)
+
+  <span class="cmt">// Extraire les catégories uniques à partir des produits</span>
+  <span class="kw">const</span> categories = [<span class="str">'all'</span>, ...<span class="kw">new</span> <span class="fn">Set</span>(products.<span class="fn">map</span>(p <span class="op">=&gt;</span> p.category))]
+
+  <span class="cmt">// Filtrer les produits selon l'état actuel</span>
+  <span class="cmt">// Si 'all' : on garde tout. Sinon : on filtre par catégorie</span>
+  <span class="kw">const</span> filteredProducts = activeCategory === <span class="str">'all'</span>
+    ? products
+    : products.<span class="fn">filter</span>(p <span class="op">=&gt;</span> p.category === activeCategory)
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-7xl mx-auto px-4 py-8"</span><span class="tag">&gt;</span>
+
+      <span class="cmt">{/* Barre de filtres */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex flex-wrap gap-2 mb-8"</span><span class="tag">&gt;</span>
+        { categories.<span class="fn">map</span>(cat <span class="op">=&gt;</span> (
+          <span class="tag">&lt;button</span>
+            <span class="atr">key</span>={ cat }
+            <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setActiveCategory</span>(cat) }
+            <span class="cmt">{/* Classes conditionnelles : actif = plein, inactif = outline */}</span>
+            <span class="atr">className</span>={
+              activeCategory === cat
+                ? <span class="str">"px-4 py-2 rounded-full text-sm font-medium bg-blue-600 text-white"</span>
+                : <span class="str">"px-4 py-2 rounded-full text-sm font-medium bg-white border border-gray-200 text-gray-600 hover:border-blue-300"</span>
+            }
+          <span class="tag">&gt;</span>
+            { cat === <span class="str">'all'</span> ? <span class="str">'Tout voir'</span> : cat }
+          <span class="tag">&lt;/button&gt;</span>
+        ))}
+      <span class="tag">&lt;/div&gt;</span>
+
+      <span class="cmt">{/* Résultat du filtre */}</span>
+      <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-sm text-gray-500 mb-6"</span><span class="tag">&gt;</span>
+        { filteredProducts.length } produit(s) trouvé(s)
+      <span class="tag">&lt;/p&gt;</span>
+
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"</span><span class="tag">&gt;</span>
+        { filteredProducts.<span class="fn">map</span>(product <span class="op">=&gt;</span> (
+          <span class="tag">&lt;ProductCard</span> <span class="atr">key</span>={ product.id } <span class="atr">product</span>={ product } <span class="tag">/&gt;</span>
+        ))}
+      <span class="tag">&lt;/div&gt;</span>
+
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Catalog</pre></div>
+    </div>
+  </div>
+
+  <div class="pitfalls">
+    <h4>⚡ Pièges useState</h4>
+    <div class="pitfall-item">
+      <span class="pi-bad">❌ state.push(item) — modifier un tableau directement</span>
+      <span class="pi-why">React compare les références. Si tu mutes le tableau original, React ne détecte pas le changement. Toujours créer une nouvelle copie : <code>setState([...state, item])</code></span>
+    </div>
+    <div class="pitfall-item">
+      <span class="pi-bad">❌ useState en dehors du composant ou dans un if/for</span>
+      <span class="pi-why">Les hooks doivent être appelés au niveau racine du composant, toujours dans le même ordre. C'est la règle n°1 des hooks React.</span>
+    </div>
+    <div class="pitfall-item">
+      <span class="pi-bad">❌ setCount(count + 1) si la nouvelle valeur dépend de l'ancienne</span>
+      <span class="pi-why">En cas de mises à jour multiples rapides, utilise la forme fonctionnelle : <code>setCount(prev => prev + 1)</code>. React garantit que <code>prev</code> est bien la valeur la plus récente.</span>
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 05</span>
+      <h4>Catalogue interactif</h4>
+    </div>
+    <ul>
+      <li>Ajoute un champ de recherche qui filtre les produits par nom en temps réel</li>
+      <li>Ajoute un sélecteur de tri : "Prix croissant", "Prix décroissant", "Nom A→Z"</li>
+      <li>Combine le filtre catégorie + la recherche + le tri (les 3 en même temps)</li>
+      <li>Affiche "Aucun produit trouvé" avec un message sympa quand le filtre est vide</li>
+      <li>Bonus : ajoute un toggle entre vue grille et vue liste</li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>useState — tous les cas d'usage</h4>
+    </div>
+    <p class="isolated-desc">useState semble simple mais réserve des surprises. Ces exercices couvrent exactement les cas qui font trébucher les débutants — hors contexte e-commerce, pour se concentrer sur le mécanisme.</p>
+    <ul>
+      <li><strong>Compteur avec limites :</strong> un compteur qui ne peut pas descendre sous 0 ni dépasser 10. Boutons + et −, affichage en rouge si on atteint les extrêmes. Pas de <code>if</code> externe — utilise <code>Math.min</code> et <code>Math.max</code> directement dans le setter.</li>
+      <li><strong>Toggle thème :</strong> un bouton qui bascule entre mode clair et mode sombre. L'état est un booléen. Applique des classes Tailwind différentes sur tout le conteneur selon l'état.</li>
+      <li><strong>Tableau en état :</strong> une liste de tâches. Ajoute avec un input + bouton, supprime au clic. Teste les deux erreurs classiques : muter directement avec <code>push()</code> (observe que ça ne re-rend pas), puis corriger avec <code>[...prev, item]</code>.</li>
+      <li><strong>Objet en état :</strong> un formulaire avec 3 champs (prénom, nom, email) dans un seul état objet. Chaque champ met à jour seulement sa clé avec le spread operator : <code>setState(prev => ({...prev, email: value}))</code>.</li>
+      <li><strong>État dérivé :</strong> à partir d'un tableau de notes (state), calcule et affiche la moyenne, la note max et la note min — <strong>sans les stocker en state</strong>. Ce sont des valeurs calculées à la volée depuis le state.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un composant <code>ShoppingList</code> avec : ajout d'item (input + bouton), marquage comme acheté (clic sur l'item), suppression, et affichage du nombre d'items restants. Tout dans un seul composant, un seul useState de tableau.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 06 — ROUTING
+══════════════════════════════════════════ -->
+<section id="m06" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">06</span> Construction du Site · React Router</div>
+    <h2 class="module-title">Routing &amp;<br><em>Navigation</em></h2>
+    <p class="module-desc">React Router v6 gère la navigation entre les pages sans rechargement. C'est le moment de connecter toutes nos pages et de rendre le site navigable.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">6.1</span> Installation et configuration</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Terminal</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre>npm install react-router-dom</pre></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/App.jsx — définition des routes</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { BrowserRouter, Routes, Route } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+<span class="kw">import</span> Layout <span class="kw">from</span> <span class="str">'./components/layout/Layout'</span>
+<span class="kw">import</span> Home <span class="kw">from</span> <span class="str">'./pages/Home'</span>
+<span class="kw">import</span> Catalog <span class="kw">from</span> <span class="str">'./pages/Catalog'</span>
+<span class="kw">import</span> Product <span class="kw">from</span> <span class="str">'./pages/Product'</span>
+<span class="kw">import</span> Cart <span class="kw">from</span> <span class="str">'./pages/Cart'</span>
+<span class="kw">import</span> Login <span class="kw">from</span> <span class="str">'./pages/Login'</span>
+<span class="kw">import</span> Admin <span class="kw">from</span> <span class="str">'./pages/Admin'</span>
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="cmt">{/* BrowserRouter active le routing HTML5 (URLs propres sans #) */}</span>
+    <span class="tag">&lt;BrowserRouter&gt;</span>
+      <span class="cmt">{/* Routes : seule la route dont le path correspond est rendue */}</span>
+      <span class="tag">&lt;Routes&gt;</span>
+
+        <span class="cmt">{/* Route parente avec Layout (Navbar + Footer partagés) */}</span>
+        <span class="tag">&lt;Route</span> <span class="atr">path</span>=<span class="str">"/"</span> <span class="atr">element</span>={<span class="tag">&lt;Layout</span> <span class="tag">/&gt;</span>}<span class="tag">&gt;</span>
+
+          <span class="cmt">{/* Routes enfants — s'affichent dans l'Outlet du Layout */}</span>
+          <span class="tag">&lt;Route</span> <span class="atr">index</span> <span class="atr">element</span>={<span class="tag">&lt;Home</span> <span class="tag">/&gt;</span>} <span class="tag">/&gt;</span>         <span class="cmt">{/* "/" */}</span>
+          <span class="tag">&lt;Route</span> <span class="atr">path</span>=<span class="str">"catalog"</span> <span class="atr">element</span>={<span class="tag">&lt;Catalog</span> <span class="tag">/&gt;</span>} <span class="tag">/&gt;</span> <span class="cmt">{/* "/catalog" */}</span>
+          <span class="tag">&lt;Route</span> <span class="atr">path</span>=<span class="str">"cart"</span> <span class="atr">element</span>={<span class="tag">&lt;Cart</span> <span class="tag">/&gt;</span>} <span class="tag">/&gt;</span>
+          <span class="tag">&lt;Route</span> <span class="atr">path</span>=<span class="str">"login"</span> <span class="atr">element</span>={<span class="tag">&lt;Login</span> <span class="tag">/&gt;</span>} <span class="tag">/&gt;</span>
+          <span class="tag">&lt;Route</span> <span class="atr">path</span>=<span class="str">"admin"</span> <span class="atr">element</span>={<span class="tag">&lt;Admin</span> <span class="tag">/&gt;</span>} <span class="tag">/&gt;</span>
+
+          <span class="cmt">{/* Route dynamique : :id sera remplacé par le vrai ID */}</span>
+          <span class="cmt">{/* Exemple : /product/42, /product/1, /product/slug-du-produit */}</span>
+          <span class="tag">&lt;Route</span> <span class="atr">path</span>=<span class="str">"product/:id"</span> <span class="atr">element</span>={<span class="tag">&lt;Product</span> <span class="tag">/&gt;</span>} <span class="tag">/&gt;</span>
+
+        <span class="tag">&lt;/Route&gt;</span>
+
+      <span class="tag">&lt;/Routes&gt;</span>
+    <span class="tag">&lt;/BrowserRouter&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> App</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">6.2</span> Layout avec Outlet</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/components/layout/Layout.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { Outlet } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+<span class="kw">import</span> Navbar <span class="kw">from</span> <span class="str">'./Navbar'</span>
+<span class="kw">import</span> Footer <span class="kw">from</span> <span class="str">'./Footer'</span>
+
+<span class="kw">function</span> <span class="fn">Layout</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"min-h-screen flex flex-col bg-white"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;Navbar</span> <span class="tag">/&gt;</span>
+
+      <span class="cmt">{/* Outlet = emplacement où la page active sera injectée */}</span>
+      <span class="cmt">{/* flex-1 = prend tout l'espace disponible (pour footer collé en bas) */}</span>
+      <span class="tag">&lt;main</span> <span class="atr">className</span>=<span class="str">"flex-1"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Outlet</span> <span class="tag">/&gt;</span>
+      <span class="tag">&lt;/main&gt;</span>
+
+      <span class="tag">&lt;Footer</span> <span class="tag">/&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Layout</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">6.3</span> Liens et navigation programmatique</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Liens et hooks de navigation</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { Link, NavLink, useNavigate, useParams } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+
+<span class="cmt">// ── Dans la Navbar ──────────────────────────────────────────</span>
+<span class="kw">function</span> <span class="fn">NavLinks</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;nav&gt;</span>
+      <span class="cmt">{/* Link : comme &lt;a&gt; mais sans rechargement de page */}</span>
+      <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/"</span><span class="tag">&gt;</span>Accueil<span class="tag">&lt;/Link&gt;</span>
+
+      <span class="cmt">{/* NavLink : ajoute automatiquement la classe "active" sur le lien actif */}</span>
+      <span class="tag">&lt;NavLink</span>
+        <span class="atr">to</span>=<span class="str">"/catalog"</span>
+        <span class="atr">className</span>={ ({ isActive }) <span class="op">=&gt;</span>
+          isActive ? <span class="str">"font-bold text-blue-600"</span> : <span class="str">"text-gray-600 hover:text-gray-900"</span>
+        }
+      <span class="tag">&gt;</span>
+        Catalogue
+      <span class="tag">&lt;/NavLink&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  )
+}
+
+<span class="cmt">// ── Dans ProductCard ────────────────────────────────────────</span>
+<span class="kw">function</span> <span class="fn">ProductCard</span>({ product }) {
+  <span class="kw">return</span> (
+    <span class="cmt">{/* Lien vers la page détaillée avec l'ID dynamique */}</span>
+    <span class="tag">&lt;Link</span> <span class="atr">to</span>={`/product/${product.id}`}<span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"..."</span><span class="tag">&gt;</span>{ <span class="cmt">/* ... */</span> }<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/Link&gt;</span>
+  )
+}
+
+<span class="cmt">// ── Dans la page Product ────────────────────────────────────</span>
+<span class="kw">function</span> <span class="fn">Product</span>() {
+  <span class="cmt">// useParams récupère les paramètres de l'URL (:id dans la route)</span>
+  <span class="kw">const</span> { id } = <span class="fn">useParams</span>()
+
+  <span class="cmt">// Trouver le produit correspondant</span>
+  <span class="kw">const</span> product = products.<span class="fn">find</span>(p <span class="op">=&gt;</span> p.id === <span class="fn">parseInt</span>(id))
+
+  <span class="kw">return</span> <span class="tag">&lt;div&gt;</span>{ product.name }<span class="tag">&lt;/div&gt;</span>
+}
+
+<span class="cmt">// ── Navigation programmatique ───────────────────────────────</span>
+<span class="kw">function</span> <span class="fn">LoginForm</span>() {
+  <span class="kw">const</span> navigate = <span class="fn">useNavigate</span>()
+
+  <span class="kw">const</span> <span class="fn">handleLogin</span> = () <span class="op">=&gt;</span> {
+    <span class="cmt">// Après connexion réussie, rediriger vers l'accueil</span>
+    <span class="fn">navigate</span>(<span class="str">'/'</span>)
+    <span class="cmt">// Ou navigate('/admin') pour le dashboard</span>
+  }
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 06</span>
+      <h4>Navigation complète</h4>
+    </div>
+    <ul>
+      <li>Configure toutes les routes du projet dans <code>App.jsx</code></li>
+      <li>Rends les liens de la Navbar fonctionnels avec <code>NavLink</code></li>
+      <li>Rends les <code>ProductCard</code> cliquables avec <code>Link</code> vers la page produit</li>
+      <li>Dans la page <code>Product.jsx</code>, affiche le bon produit via <code>useParams</code></li>
+      <li>Ajoute une page 404 personnalisée avec <code>&lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;</code></li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>React Router — navigation &amp; paramètres</h4>
+    </div>
+    <p class="isolated-desc">Le routing a plusieurs pièges subtils — paramètres dynamiques, navigation programmatique, routes imbriquées. Ces exercices les reproduisent dans un contexte minimal.</p>
+    <ul>
+      <li><strong>Mini blog :</strong> crée une appli avec 3 routes — <code>/</code> liste d'articles, <code>/article/:id</code> détail, <code>/about</code> page statique. Les articles viennent d'un tableau local. Clique sur un article → page détail avec le bon contenu via <code>useParams</code>.</li>
+      <li><strong>Navigation programmatique :</strong> crée un faux formulaire de login (2 inputs, 1 bouton). Après "soumission" (juste un <code>console.log</code>), redirige vers <code>/dashboard</code> avec <code>useNavigate()</code>. Ajoute un bouton "Retour" qui fait <code>navigate(-1)</code>.</li>
+      <li><strong>NavLink actif :</strong> crée une barre de navigation avec 4 liens. Le lien actif doit être souligné ET en gras. Utilise la prop fonction de <code>NavLink</code> : <code>className={({isActive}) => ...}</code>.</li>
+      <li><strong>Route 404 :</strong> dans ton mini-blog, accède manuellement à <code>/route-qui-nexiste-pas</code>. Observe ce qui se passe sans route <code>*</code>, puis ajoute-la avec une page 404 créative.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : configure depuis zéro une appli multi-pages avec Layout partagé (Navbar + Outlet), 4 routes dont une dynamique <code>:id</code>, et une 404. Le tout en moins de 10 minutes.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 07 — HOME
+══════════════════════════════════════════ -->
+<section id="m07" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">07</span> Construction · Page d'Accueil</div>
+    <h2 class="module-title">Page<br><em>d'Accueil</em></h2>
+    <p class="module-desc">La home page est la vitrine de l'e-commerce. On y construit un Hero banner, les catégories en vedette, et les produits populaires — tout en Tailwind CSS.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">7.1</span> Hero Section</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/components/HeroBanner.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+
+<span class="kw">function</span> <span class="fn">HeroBanner</span>() {
+  <span class="kw">return</span> (
+    <span class="cmt">{/* relative pour positionner l'overlay en absolu */}</span>
+    <span class="tag">&lt;section</span> <span class="atr">className</span>=<span class="str">"relative h-screen min-h-[600px] max-h-[800px] overflow-hidden"</span><span class="tag">&gt;</span>
+
+      <span class="cmt">{/* Image de fond — object-cover = remplit tout le conteneur sans déformer */}</span>
+      <span class="tag">&lt;img</span>
+        <span class="atr">src</span>=<span class="str">"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600"</span>
+        <span class="atr">alt</span>=<span class="str">"Hero"</span>
+        <span class="atr">className</span>=<span class="str">"absolute inset-0 w-full h-full object-cover"</span>
+      <span class="tag">/&gt;</span>
+
+      <span class="cmt">{/* Overlay sombre sur l'image */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"absolute inset-0 bg-black/50"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+      <span class="cmt">{/* Contenu texte — au-dessus de l'overlay grâce à relative z-10 */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"relative z-10 flex items-center justify-center h-full"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"text-center text-white px-4"</span><span class="tag">&gt;</span>
+
+          <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-sm px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest"</span><span class="tag">&gt;</span>
+            Nouvelle Collection
+          <span class="tag">&lt;/span&gt;</span>
+
+          <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-5xl md:text-7xl font-bold leading-tight mb-6"</span><span class="tag">&gt;</span>
+            Décorez<br />votre <span class="tag">&lt;em</span> <span class="atr">className</span>=<span class="str">"not-italic text-amber-300"</span><span class="tag">&gt;</span>espace<span class="tag">&lt;/em&gt;</span>
+          <span class="tag">&lt;/h1&gt;</span>
+
+          <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-xl text-white/80 max-w-md mx-auto mb-10"</span><span class="tag">&gt;</span>
+            Des objets soigneusement sélectionnés pour sublimer votre intérieur.
+          <span class="tag">&lt;/p&gt;</span>
+
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex flex-col sm:flex-row gap-4 justify-center"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;Link</span>
+              <span class="atr">to</span>=<span class="str">"/catalog"</span>
+              <span class="atr">className</span>=<span class="str">"bg-white text-gray-900 font-semibold px-8 py-4 rounded-full hover:bg-amber-300 transition-colors"</span>
+            <span class="tag">&gt;</span>
+              Découvrir la collection →
+            <span class="tag">&lt;/Link&gt;</span>
+            <span class="tag">&lt;Link</span>
+              <span class="atr">to</span>=<span class="str">"/catalog?cat=nouveautes"</span>
+              <span class="atr">className</span>=<span class="str">"border-2 border-white text-white font-semibold px-8 py-4 rounded-full hover:bg-white/10 transition-colors"</span>
+            <span class="tag">&gt;</span>
+              Nouveautés
+            <span class="tag">&lt;/Link&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+        <span class="tag">&lt;/div&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+
+    <span class="tag">&lt;/section&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> HeroBanner</pre></div>
+    </div>
+  </div>
+
+  <div class="project-block">
+    <div class="project-block-header">
+      <span class="pb-badge">PROJET</span>
+      <h4>Page d'accueil complète</h4>
+    </div>
+    <p>Assemble ces sections dans <code>src/pages/Home.jsx</code> :</p>
+    <ul>
+      <li>HeroBanner avec image, overlay et CTA</li>
+      <li>Section "Catégories" : grille de 4 cartes avec image + nom</li>
+      <li>Section "Produits populaires" : 3 produits du fichier mock avec ProductCard</li>
+      <li>Section "Valeurs" : 3 colonnes (Livraison, Retours, Qualité)</li>
+      <li>Section CTA newsletter : fond coloré, champ email, bouton</li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Composition de layouts — sections &amp; positionnement</h4>
+    </div>
+    <p class="isolated-desc">Une page d'accueil, c'est avant tout une succession de sections avec des layouts variés. Ces exercices entraînent le positionnement Tailwind dans des contextes différents du e-commerce.</p>
+    <ul>
+      <li><strong>Hero avec overlay :</strong> reproduis le pattern image de fond + overlay semi-transparent + texte centré par-dessus dans un contexte différent — une page d'une agence créative, d'un restaurant, d'un portfolio. Même technique, contexte différent pour solidifier le réflexe.</li>
+      <li><strong>Section "features" en 3 colonnes :</strong> 3 cartes avec icône, titre et description. Sur mobile : 1 colonne empilée. Sur tablette : 3 colonnes côte à côte. Les icônes sont centrées au-dessus du texte. Uniquement avec Tailwind, zéro CSS custom.</li>
+      <li><strong>Section alternée :</strong> une série de blocs image + texte qui alternent (image à gauche/texte à droite, puis texte à gauche/image à droite). En Tailwind : utilise <code>flex-row</code> et <code>flex-row-reverse</code> selon l'index pair/impair (<code>index % 2 === 0</code>).</li>
+      <li><strong>Footer 4 colonnes :</strong> logo + texte, 3 colonnes de liens, barre de copyright en bas. Collapse en 2 colonnes sur tablette, 1 colonne sur mobile. Sans regarder le footer de l'e-commerce — construis-le différemment.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : construis la landing page d'un service fictif (ex: application de méditation) avec hero, 3 features, 3 témoignages en grille, et un CTA final. Tout en React + Tailwind, données hardcodées dans le composant. Objectif : moins de 30 minutes.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 08 — CATALOGUE
+══════════════════════════════════════════ -->
+<section id="m08" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">08</span> Construction · Catalogue Produits</div>
+    <h2 class="module-title">Catalogue<br><em>Produits</em></h2>
+    <p class="module-desc">On finalise la page catalogue avec filtres, tri, pagination — et on applique les patterns Tailwind pour les sidebars et grilles responsives.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">8.1</span> Layout catalogue avec sidebar</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/pages/Catalog.jsx — layout complet</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { products } <span class="kw">from</span> <span class="str">'../data/products'</span>
+<span class="kw">import</span> ProductCard <span class="kw">from</span> <span class="str">'../components/ProductCard'</span>
+
+<span class="kw">function</span> <span class="fn">Catalog</span>() {
+  <span class="kw">const</span> [filters, setFilters] = <span class="fn">useState</span>({
+    category: <span class="str">'all'</span>,
+    priceMax: <span class="num">1000</span>,
+    inStock: <span class="kw">false</span>
+  })
+  <span class="kw">const</span> [sortBy, setSortBy] = <span class="fn">useState</span>(<span class="str">'default'</span>)
+
+  <span class="kw">const</span> categories = [<span class="str">'all'</span>, ...<span class="kw">new</span> <span class="fn">Set</span>(products.<span class="fn">map</span>(p <span class="op">=&gt;</span> p.category))]
+
+  <span class="cmt">// Filtrer puis trier les produits</span>
+  <span class="kw">let</span> result = products
+    .<span class="fn">filter</span>(p <span class="op">=&gt;</span> filters.category === <span class="str">'all'</span> || p.category === filters.category)
+    .<span class="fn">filter</span>(p <span class="op">=&gt;</span> p.price <span class="op">&lt;=</span> filters.priceMax)
+    .<span class="fn">filter</span>(p <span class="op">=&gt;</span> !filters.inStock || p.stock <span class="op">&gt;</span> <span class="num">0</span>)
+
+  <span class="kw">if</span> (sortBy === <span class="str">'price-asc'</span>)  result = [...result].<span class="fn">sort</span>((a, b) <span class="op">=&gt;</span> a.price <span class="op">-</span> b.price)
+  <span class="kw">if</span> (sortBy === <span class="str">'price-desc'</span>) result = [...result].<span class="fn">sort</span>((a, b) <span class="op">=&gt;</span> b.price <span class="op">-</span> a.price)
+  <span class="kw">if</span> (sortBy === <span class="str">'name'</span>)        result = [...result].<span class="fn">sort</span>((a, b) <span class="op">=&gt;</span> a.name.<span class="fn">localeCompare</span>(b.name))
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-7xl mx-auto px-4 py-8"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-3xl font-bold mb-8"</span><span class="tag">&gt;</span>Catalogue<span class="tag">&lt;/h1&gt;</span>
+
+      <span class="cmt">{/* Layout deux colonnes : sidebar + grille produits */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex gap-8 items-start"</span><span class="tag">&gt;</span>
+
+        <span class="cmt">{/* Sidebar filtres — fixée avec sticky top-4 */}</span>
+        <span class="tag">&lt;aside</span> <span class="atr">className</span>=<span class="str">"hidden lg:block w-56 flex-shrink-0 sticky top-4 space-y-6"</span><span class="tag">&gt;</span>
+
+          <span class="cmt">{/* Filtre par catégorie */}</span>
+          <span class="tag">&lt;div&gt;</span>
+            <span class="tag">&lt;h3</span> <span class="atr">className</span>=<span class="str">"font-semibold text-sm uppercase tracking-wide mb-3 text-gray-900"</span><span class="tag">&gt;</span>Catégorie<span class="tag">&lt;/h3&gt;</span>
+            { categories.<span class="fn">map</span>(cat <span class="op">=&gt;</span> (
+              <span class="tag">&lt;button</span>
+                <span class="atr">key</span>={ cat }
+                <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setFilters</span>(f <span class="op">=&gt;</span> ({ ...f, category: cat })) }
+                <span class="atr">className</span>={ filters.category === cat
+                  ? <span class="str">"w-full text-left px-3 py-2 rounded text-sm font-medium bg-blue-50 text-blue-700"</span>
+                  : <span class="str">"w-full text-left px-3 py-2 rounded text-sm text-gray-600 hover:bg-gray-50"</span>
+                }
+              <span class="tag">&gt;</span>
+                { cat === <span class="str">'all'</span> ? <span class="str">'Toutes'</span> : cat }
+              <span class="tag">&lt;/button&gt;</span>
+            ))}
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="cmt">{/* Filtre prix max */}</span>
+          <span class="tag">&lt;div&gt;</span>
+            <span class="tag">&lt;h3</span> <span class="atr">className</span>=<span class="str">"font-semibold text-sm uppercase tracking-wide mb-3"</span><span class="tag">&gt;</span>
+              Prix max : { filters.priceMax } €
+            <span class="tag">&lt;/h3&gt;</span>
+            <span class="tag">&lt;input</span>
+              <span class="atr">type</span>=<span class="str">"range"</span>
+              <span class="atr">min</span>=<span class="str">"0"</span> <span class="atr">max</span>=<span class="str">"1000"</span>
+              <span class="atr">value</span>={ filters.priceMax }
+              <span class="atr">onChange</span>={ e <span class="op">=&gt;</span> <span class="fn">setFilters</span>(f <span class="op">=&gt;</span> ({ ...f, priceMax: <span class="fn">Number</span>(e.target.value) })) }
+              <span class="atr">className</span>=<span class="str">"w-full accent-blue-600"</span>
+            <span class="tag">/&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="cmt">{/* Checkbox "En stock seulement" */}</span>
+          <span class="tag">&lt;label</span> <span class="atr">className</span>=<span class="str">"flex items-center gap-2 text-sm cursor-pointer"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;input</span>
+              <span class="atr">type</span>=<span class="str">"checkbox"</span>
+              <span class="atr">checked</span>={ filters.inStock }
+              <span class="atr">onChange</span>={ e <span class="op">=&gt;</span> <span class="fn">setFilters</span>(f <span class="op">=&gt;</span> ({ ...f, inStock: e.target.checked })) }
+              <span class="atr">className</span>=<span class="str">"rounded accent-blue-600"</span>
+            <span class="tag">/&gt;</span>
+            En stock seulement
+          <span class="tag">&lt;/label&gt;</span>
+
+        <span class="tag">&lt;/aside&gt;</span>
+
+        <span class="cmt">{/* Zone principale */}</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex-1 min-w-0"</span><span class="tag">&gt;</span>
+          <span class="cmt">{/* Barre de tri */}</span>
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex items-center justify-between mb-6"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-sm text-gray-500"</span><span class="tag">&gt;</span>{ result.length } produit(s)<span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;select</span>
+              <span class="atr">value</span>={ sortBy }
+              <span class="atr">onChange</span>={ e <span class="op">=&gt;</span> <span class="fn">setSortBy</span>(e.target.value) }
+              <span class="atr">className</span>=<span class="str">"border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"</span>
+            <span class="tag">&gt;</span>
+              <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="str">"default"</span><span class="tag">&gt;</span>Trier par<span class="tag">&lt;/option&gt;</span>
+              <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="str">"price-asc"</span><span class="tag">&gt;</span>Prix croissant<span class="tag">&lt;/option&gt;</span>
+              <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="str">"price-desc"</span><span class="tag">&gt;</span>Prix décroissant<span class="tag">&lt;/option&gt;</span>
+              <span class="tag">&lt;option</span> <span class="atr">value</span>=<span class="str">"name"</span><span class="tag">&gt;</span>Nom A→Z<span class="tag">&lt;/option&gt;</span>
+            <span class="tag">&lt;/select&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="cmt">{/* Grille produits */}</span>
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"</span><span class="tag">&gt;</span>
+            { result.<span class="fn">map</span>(p <span class="op">=&gt;</span> <span class="tag">&lt;ProductCard</span> <span class="atr">key</span>={p.id} <span class="atr">product</span>={p} <span class="tag">/&gt;</span>) }
+          <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Catalog</pre></div>
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 08</span>
+      <h4>Catalogue avancé</h4>
+    </div>
+    <ul>
+      <li>Implémente la recherche par nom (barre de recherche en haut)</li>
+      <li>Ajoute un bouton "Réinitialiser les filtres" qui remet tout à zéro</li>
+      <li>Crée un composant <code>FilterSidebar.jsx</code> pour extraire la sidebar</li>
+      <li>Bonus : ajoute une pagination simple (afficher 6 produits par page)</li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Filtres, tri &amp; état complexe</h4>
+    </div>
+    <p class="isolated-desc">La vraie difficulté ici n'est pas Tailwind — c'est la gestion d'un état avec plusieurs critères qui interagissent. Isole ce problème avec des données simples.</p>
+    <ul>
+      <li><strong>Annuaire filtrable :</strong> un tableau de 10 personnes (nom, ville, métier). Filtre par ville (select), recherche par nom (input), tri par nom A→Z ou Z→A. Les 3 filtres actifs en même temps. Utilise un seul état objet <code>{city, search, sort}</code>.</li>
+      <li><strong>Réinitialisation propre :</strong> dans l'annuaire, ajoute un bouton "Tout réinitialiser". Il doit remettre l'état entier à sa valeur initiale en un seul <code>setState</code> — pas un setter par champ.</li>
+      <li><strong>Compteur de résultats animé :</strong> le texte "X résultat(s)" se met à jour instantanément. Observe que React re-calcule les valeurs dérivées à chaque rendu — tu n'as pas besoin d'un state séparé pour le compteur.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un composant <code>BookShelf</code> avec 8 livres (titre, auteur, genre, lu: bool). Filtre par genre, recherche par titre, toggle "Lu seulement". Affiche le nombre de livres visibles. Tout ça en un composant, sans aide.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 09 — PAGE PRODUIT
+══════════════════════════════════════════ -->
+<section id="m09" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">09</span> Construction · Page Produit</div>
+    <h2 class="module-title">Page<br><em>Produit Détaillée</em></h2>
+    <p class="module-desc">La page produit affiche toutes les informations d'un produit, un sélecteur de quantité, une galerie d'images et les produits similaires.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">9.1</span> Page produit complète</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/pages/Product.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { useParams, Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+<span class="kw">import</span> { products } <span class="kw">from</span> <span class="str">'../data/products'</span>
+
+<span class="kw">function</span> <span class="fn">Product</span>() {
+  <span class="kw">const</span> { id } = <span class="fn">useParams</span>()
+  <span class="kw">const</span> [quantity, setQuantity] = <span class="fn">useState</span>(<span class="num">1</span>)
+  <span class="kw">const</span> [addedToCart, setAddedToCart] = <span class="fn">useState</span>(<span class="kw">false</span>)
+
+  <span class="kw">const</span> product = products.<span class="fn">find</span>(p <span class="op">=&gt;</span> p.id === <span class="fn">parseInt</span>(id))
+  <span class="kw">const</span> related = products.<span class="fn">filter</span>(p <span class="op">=&gt;</span> p.category === product?.category <span class="op">&amp;&amp;</span> p.id !== product?.id)
+
+  <span class="cmt">// Produit introuvable → message d'erreur</span>
+  <span class="kw">if</span> (!product) {
+    <span class="kw">return</span> (
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"text-center py-24"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-xl text-gray-500"</span><span class="tag">&gt;</span>Produit introuvable<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/catalog"</span> <span class="atr">className</span>=<span class="str">"mt-4 text-blue-600 underline inline-block"</span><span class="tag">&gt;</span>
+          Retour au catalogue
+        <span class="tag">&lt;/Link&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+    )
+  }
+
+  <span class="kw">const</span> <span class="fn">handleAddToCart</span> = () <span class="op">=&gt;</span> {
+    <span class="cmt">// Pour l'instant : juste le feedback visuel</span>
+    <span class="cmt">// On connectera au Context au module 12</span>
+    <span class="fn">setAddedToCart</span>(<span class="kw">true</span>)
+    <span class="fn">setTimeout</span>(() <span class="op">=&gt;</span> <span class="fn">setAddedToCart</span>(<span class="kw">false</span>), <span class="num">2000</span>)
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-6xl mx-auto px-4 py-12"</span><span class="tag">&gt;</span>
+
+      <span class="cmt">{/* Breadcrumb */}</span>
+      <span class="tag">&lt;nav</span> <span class="atr">className</span>=<span class="str">"text-sm text-gray-500 mb-8 flex items-center gap-2"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/"</span> <span class="atr">className</span>=<span class="str">"hover:text-gray-900"</span><span class="tag">&gt;</span>Accueil<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;span&gt;</span>/<span class="tag">&lt;/span&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/catalog"</span> <span class="atr">className</span>=<span class="str">"hover:text-gray-900"</span><span class="tag">&gt;</span>Catalogue<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;span&gt;</span>/<span class="tag">&lt;/span&gt;</span>
+        <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-gray-900"</span><span class="tag">&gt;</span>{ product.name }<span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;/nav&gt;</span>
+
+      <span class="cmt">{/* Layout 2 colonnes : image + infos */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16"</span><span class="tag">&gt;</span>
+
+        <span class="cmt">{/* Image */}</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"rounded-2xl overflow-hidden bg-gray-100"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;img</span>
+            <span class="atr">src</span>={ product.image }
+            <span class="atr">alt</span>={ product.name }
+            <span class="atr">className</span>=<span class="str">"w-full h-96 lg:h-full object-cover"</span>
+          <span class="tag">/&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+
+        <span class="cmt">{/* Informations produit */}</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex flex-col"</span><span class="tag">&gt;</span>
+
+          <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-sm font-medium text-blue-600 uppercase tracking-wide"</span><span class="tag">&gt;</span>
+            { product.category }
+          <span class="tag">&lt;/span&gt;</span>
+
+          <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-3xl font-bold text-gray-900 mt-2 mb-4"</span><span class="tag">&gt;</span>
+            { product.name }
+          <span class="tag">&lt;/h1&gt;</span>
+
+          <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-gray-600 leading-relaxed mb-6"</span><span class="tag">&gt;</span>
+            { product.description }
+          <span class="tag">&lt;/p&gt;</span>
+
+          <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-4xl font-bold text-gray-900 mb-6"</span><span class="tag">&gt;</span>
+            { product.price.<span class="fn">toFixed</span>(<span class="num">2</span>) } €
+          <span class="tag">&lt;/span&gt;</span>
+
+          <span class="cmt">{/* Sélecteur de quantité */}</span>
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex items-center gap-4 mb-6"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-sm font-medium text-gray-700"</span><span class="tag">&gt;</span>Quantité :<span class="tag">&lt;/span&gt;</span>
+            <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex items-center border border-gray-300 rounded-lg overflow-hidden"</span><span class="tag">&gt;</span>
+              <span class="tag">&lt;button</span>
+                <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setQuantity</span>(q <span class="op">=&gt;</span> <span class="fn">Math.max</span>(<span class="num">1</span>, q - <span class="num">1</span>)) }
+                <span class="atr">className</span>=<span class="str">"px-4 py-2 bg-gray-50 hover:bg-gray-100 font-medium text-lg"</span>
+              <span class="tag">&gt;</span>−<span class="tag">&lt;/button&gt;</span>
+              <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"w-12 text-center font-medium"</span><span class="tag">&gt;</span>{ quantity }<span class="tag">&lt;/span&gt;</span>
+              <span class="tag">&lt;button</span>
+                <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setQuantity</span>(q <span class="op">=&gt;</span> <span class="fn">Math.min</span>(product.stock, q + <span class="num">1</span>)) }
+                <span class="atr">className</span>=<span class="str">"px-4 py-2 bg-gray-50 hover:bg-gray-100 font-medium text-lg"</span>
+              <span class="tag">&gt;</span>+<span class="tag">&lt;/button&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+            <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-sm text-gray-400"</span><span class="tag">&gt;</span>{ product.stock } en stock<span class="tag">&lt;/span&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="cmt">{/* Bouton ajouter */}</span>
+          <span class="tag">&lt;button</span>
+            <span class="atr">onClick</span>={ handleAddToCart }
+            <span class="atr">disabled</span>={ product.stock === <span class="num">0</span> }
+            <span class="atr">className</span>={ addedToCart
+              ? <span class="str">"w-full py-4 rounded-xl font-semibold bg-green-600 text-white"</span>
+              : <span class="str">"w-full py-4 rounded-xl font-semibold bg-gray-900 text-white hover:bg-gray-700 transition-colors"</span>
+            }
+          <span class="tag">&gt;</span>
+            { addedToCart ? <span class="str">"✓ Ajouté !"</span> : <span class="str">"Ajouter au panier"</span> }
+          <span class="tag">&lt;/button&gt;</span>
+
+        <span class="tag">&lt;/div&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+
+      <span class="cmt">{/* Produits similaires */}</span>
+      { related.length <span class="op">&gt;</span> <span class="num">0</span> <span class="op">&amp;&amp;</span> (
+        <span class="tag">&lt;section&gt;</span>
+          <span class="tag">&lt;h2</span> <span class="atr">className</span>=<span class="str">"text-2xl font-bold mb-6"</span><span class="tag">&gt;</span>Produits similaires<span class="tag">&lt;/h2&gt;</span>
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-2 md:grid-cols-3 gap-6"</span><span class="tag">&gt;</span>
+            { related.<span class="fn">slice</span>(<span class="num">0</span>, <span class="num">3</span>).<span class="fn">map</span>(p <span class="op">=&gt;</span>
+              <span class="tag">&lt;ProductCard</span> <span class="atr">key</span>={p.id} <span class="atr">product</span>={p} <span class="tag">/&gt;</span>
+            )}
+          <span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;/section&gt;</span>
+      )}
+
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Product</pre></div>
+    </div>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>État local complexe — plusieurs useState qui interagissent</h4>
+    </div>
+    <p class="isolated-desc">La page produit combine plusieurs états (quantité, feedback bouton, onglets). Ces exercices isolent ce pattern pour que tu le maîtrises dans n'importe quel contexte.</p>
+    <ul>
+      <li><strong>Galerie d'images :</strong> un tableau de 4 URLs d'images. Un état <code>activeIndex</code>. Clique sur une miniature → l'image principale change. Boutons "précédent" et "suivant" qui cyclent en boucle (<code>% images.length</code>).</li>
+      <li><strong>Accordéon :</strong> une liste de 5 questions/réponses. Clic sur une question → affiche la réponse. Clic à nouveau → la ferme. Un seul état <code>openIndex</code> (null si tout fermé). Pas de bibliothèque, juste useState.</li>
+      <li><strong>Feedback temporaire :</strong> un bouton "Copier". Au clic, il affiche "✓ Copié !" pendant 2 secondes puis revient à "Copier". Utilise <code>setTimeout</code> dans le handler — et pense à nettoyer le timeout si le composant se démonte (bonus avancé).</li>
+      <li><strong>Stepper :</strong> un composant avec 3 étapes (Infos → Adresse → Confirmation). Boutons "Suivant" et "Précédent". L'étape actuelle conditionne ce qui s'affiche. L'étape 3 affiche un récap des données saisies aux étapes 1 et 2.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un composant <code>RatingWidget</code> — 5 étoiles, l'utilisateur clique pour noter, les étoiles se colorent jusqu'à la note choisie, un hover prévisualise la note avant le clic. Tout en useState, zéro bibliothèque.</li>
+    </ul>
+  </div>
+</section>
+══════════════════════════════════════════ -->
+<section id="m10" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">10</span> Construction · Données Réelles</div>
+    <h2 class="module-title">useEffect &amp;<br><em>Fetch API</em></h2>
+    <p class="module-desc">On remplace les données mock par une vraie API. <code>useEffect</code> exécute du code après le rendu — parfait pour charger des données asynchrones.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">10.1</span> useEffect — le hook des effets de bord</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Anatomie de useEffect</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="kw">function</span> <span class="fn">MonComposant</span>() {
+  <span class="kw">const</span> [data, setData] = <span class="fn">useState</span>(<span class="kw">null</span>)
+
+  <span class="cmt">// useEffect prend 2 arguments :</span>
+  <span class="cmt">// 1. La fonction à exécuter (l'effet)</span>
+  <span class="cmt">// 2. Le tableau de dépendances (quand re-exécuter l'effet)</span>
+  <span class="fn">useEffect</span>(() <span class="op">=&gt;</span> {
+    console.<span class="fn">log</span>(<span class="str">"Cet effet s'exécute..."</span>)
+  })  <span class="cmt">// Sans tableau → après CHAQUE rendu (éviter)</span>
+
+  <span class="fn">useEffect</span>(() <span class="op">=&gt;</span> {
+    console.<span class="fn">log</span>(<span class="str">"Une seule fois au montage"</span>)
+  }, [])  <span class="cmt">// Tableau vide [] → UNE FOIS seulement (au montage)</span>
+
+  <span class="fn">useEffect</span>(() <span class="op">=&gt;</span> {
+    console.<span class="fn">log</span>(<span class="str">"Quand 'id' change"</span>)
+  }, [id])  <span class="cmt">// Tableau avec dépendance → quand 'id' change</span>
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">10.2</span> Charger des produits depuis une API</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/hooks/useProducts.js — hook personnalisé</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">// Un hook personnalisé = une fonction qui commence par "use"
+// et qui peut utiliser d'autres hooks React
+// Avantage : logique réutilisable sans dupliquer le code</span>
+
+<span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="kw">export function</span> <span class="fn">useProducts</span>() {
+  <span class="kw">const</span> [products, setProducts] = <span class="fn">useState</span>([])
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>)   <span class="cmt">// Chargement en cours</span>
+  <span class="kw">const</span> [error, setError] = <span class="fn">useState</span>(<span class="kw">null</span>)       <span class="cmt">// Erreur éventuelle</span>
+
+  <span class="fn">useEffect</span>(() <span class="op">=&gt;</span> {
+    <span class="cmt">// Fonction async à l'intérieur de useEffect</span>
+    <span class="cmt">// (useEffect lui-même ne peut pas être async)</span>
+    <span class="kw">const</span> <span class="fn">fetchProducts</span> = <span class="kw">async</span> () <span class="op">=&gt;</span> {
+      <span class="kw">try</span> {
+        <span class="fn">setLoading</span>(<span class="kw">true</span>)
+
+        <span class="cmt">// Ici : remplace par ton API réelle</span>
+        <span class="cmt">// Exemple avec FakeStoreAPI (gratuite, pas d'auth)</span>
+        <span class="kw">const</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'https://fakestoreapi.com/products'</span>)
+
+        <span class="cmt">// Vérifier que la requête a réussi</span>
+        <span class="kw">if</span> (!response.ok) <span class="kw">throw new</span> Error(<span class="str">'Erreur serveur'</span>)
+
+        <span class="kw">const</span> data = <span class="kw">await</span> response.<span class="fn">json</span>()
+        <span class="fn">setProducts</span>(data)
+
+      } <span class="kw">catch</span> (err) {
+        <span class="fn">setError</span>(err.message)
+      } <span class="kw">finally</span> {
+        <span class="cmt">// finally s'exécute toujours (succès ou erreur)</span>
+        <span class="fn">setLoading</span>(<span class="kw">false</span>)
+      }
+    }
+
+    <span class="fn">fetchProducts</span>()
+  }, []) <span class="cmt">// [] → appel API une seule fois</span>
+
+  <span class="kw">return</span> { products, loading, error }
+}
+
+<span class="cmt">// ── Utilisation dans un composant ──────────────────────────</span>
+<span class="kw">import</span> { useProducts } <span class="kw">from</span> <span class="str">'../hooks/useProducts'</span>
+
+<span class="kw">function</span> <span class="fn">Catalog</span>() {
+  <span class="kw">const</span> { products, loading, error } = <span class="fn">useProducts</span>()
+
+  <span class="kw">if</span> (loading) <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex justify-center items-center h-64"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"</span><span class="tag">&gt;&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+
+  <span class="kw">if</span> (error) <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"text-center py-12 text-red-500"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-xl mb-2"</span><span class="tag">&gt;</span>Erreur de chargement<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-sm text-gray-500"</span><span class="tag">&gt;</span>{ error }<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-3 gap-6"</span><span class="tag">&gt;</span>
+      { products.<span class="fn">map</span>(p <span class="op">=&gt;</span> <span class="tag">&lt;ProductCard</span> <span class="atr">key</span>={p.id} <span class="atr">product</span>={p} <span class="tag">/&gt;</span>) }
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Skeleton Loading — meilleure UX que le spinner</strong>
+      Au lieu d'un spinner, affiche des "squelettes" de cartes gris animés pendant le chargement. Tailwind : <code>animate-pulse bg-gray-200 rounded</code> sur des divs qui imitent la forme finale du contenu.
+    </div>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>useEffect &amp; fetch — tous les cas</h4>
+    </div>
+    <p class="isolated-desc">useEffect est le hook qui génère le plus de bugs silencieux. Ces exercices reproduisent chaque comportement dans un contexte minimal pour que tu comprennes exactement ce qui se passe.</p>
+    <ul>
+      <li><strong>Les 3 formes :</strong> dans un même composant, écris 3 useEffect séparés — (1) sans tableau de dépendances (observe combien de fois il tourne), (2) avec <code>[]</code> (combien de fois ?), (3) avec une variable en dépendance. Mets un <code>console.log</code> dans chacun et observe dans la console.</li>
+      <li><strong>Fetch avec tous les états :</strong> appelle <code>https://jsonplaceholder.typicode.com/posts/1</code>. Gère les 3 états : <code>loading</code> (spinner), <code>error</code> (message rouge), <code>data</code> (affichage). Teste le cas d'erreur en changeant l'URL volontairement.</li>
+      <li><strong>Fetch conditionnel :</strong> un input avec un ID (1 à 100). À chaque changement, fetche <code>https://jsonplaceholder.typicode.com/users/:id</code> et affiche le nom et l'email. L'ID est dans le tableau de dépendances — comprends pourquoi.</li>
+      <li><strong>Hook personnalisé :</strong> extrait la logique fetch dans un hook <code>useFetch(url)</code> qui retourne <code>{data, loading, error}</code>. Utilise-le deux fois dans le même composant avec deux URLs différentes — vois que chaque appel a son propre état indépendant.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un hook <code>useGitHubUser(username)</code> qui fetch l'API GitHub (<code>https://api.github.com/users/:username</code>), gère loading/error/data, et retourne les infos du user. Utilise-le dans un composant avec un input pour changer le username en temps réel.</li>
+    </ul>
+  </div>
+</section>
+══════════════════════════════════════════ -->
+<section id="m11" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">11</span> Fonctionnalités · Panier</div>
+    <h2 class="module-title">Panier<br><em>d'Achat</em></h2>
+    <p class="module-desc">Le panier doit être accessible depuis toutes les pages. On introduit d'abord une version locale dans la page panier, avant de la rendre globale avec Context au module suivant.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">11.1</span> Page panier</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/pages/Cart.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+<span class="kw">import</span> { products } <span class="kw">from</span> <span class="str">'../data/products'</span>
+
+<span class="kw">function</span> <span class="fn">Cart</span>() {
+  <span class="cmt">// Pour l'instant : état local avec 2 produits de test
+  // → Au module 12, cela viendra du Context global</span>
+  <span class="kw">const</span> [cartItems, setCartItems] = <span class="fn">useState</span>([
+    { ...products[<span class="num">0</span>], quantity: <span class="num">1</span> },
+    { ...products[<span class="num">1</span>], quantity: <span class="num">2</span> },
+  ])
+
+  <span class="cmt">// Changer la quantité d'un article</span>
+  <span class="kw">const</span> <span class="fn">updateQuantity</span> = (id, newQty) <span class="op">=&gt;</span> {
+    <span class="kw">if</span> (newQty <span class="op">&lt;</span> <span class="num">1</span>) {
+      <span class="fn">removeItem</span>(id)
+      <span class="kw">return</span>
+    }
+    <span class="fn">setCartItems</span>(items <span class="op">=&gt;</span>
+      items.<span class="fn">map</span>(item <span class="op">=&gt;</span>
+        item.id === id ? { ...item, quantity: newQty } : item
+      )
+    )
+  }
+
+  <span class="cmt">// Supprimer un article du panier</span>
+  <span class="kw">const</span> <span class="fn">removeItem</span> = (id) <span class="op">=&gt;</span> {
+    <span class="fn">setCartItems</span>(items <span class="op">=&gt;</span> items.<span class="fn">filter</span>(item <span class="op">=&gt;</span> item.id !== id))
+  }
+
+  <span class="cmt">// Calculer le total — .reduce() somme toutes les valeurs</span>
+  <span class="kw">const</span> total = cartItems.<span class="fn">reduce</span>(
+    (sum, item) <span class="op">=&gt;</span> sum + item.price * item.quantity, <span class="num">0</span>
+  )
+
+  <span class="kw">if</span> (cartItems.length === <span class="num">0</span>) {
+    <span class="kw">return</span> (
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"text-center py-24"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-5xl mb-4"</span><span class="tag">&gt;</span>🛒<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-xl text-gray-600 mb-6"</span><span class="tag">&gt;</span>Votre panier est vide<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/catalog"</span> <span class="atr">className</span>=<span class="str">"bg-blue-600 text-white px-8 py-3 rounded-xl font-medium hover:bg-blue-700"</span><span class="tag">&gt;</span>
+          Découvrir nos produits
+        <span class="tag">&lt;/Link&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+    )
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-5xl mx-auto px-4 py-12"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-3xl font-bold mb-10"</span><span class="tag">&gt;</span>
+        Panier <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-gray-400 font-normal text-xl"</span><span class="tag">&gt;</span>({ cartItems.length } article(s))<span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;/h1&gt;</span>
+
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-1 lg:grid-cols-3 gap-10"</span><span class="tag">&gt;</span>
+
+        <span class="cmt">{/* Liste des articles — prend 2 colonnes sur lg */}</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"lg:col-span-2 space-y-4"</span><span class="tag">&gt;</span>
+          { cartItems.<span class="fn">map</span>(item <span class="op">=&gt;</span> (
+            <span class="tag">&lt;div</span> <span class="atr">key</span>={ item.id } <span class="atr">className</span>=<span class="str">"flex gap-4 bg-white border border-gray-200 rounded-xl p-4"</span><span class="tag">&gt;</span>
+
+              <span class="tag">&lt;img</span> <span class="atr">src</span>={ item.image } <span class="atr">alt</span>={ item.name }
+                <span class="atr">className</span>=<span class="str">"w-24 h-24 object-cover rounded-lg flex-shrink-0"</span> <span class="tag">/&gt;</span>
+
+              <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex-1 min-w-0"</span><span class="tag">&gt;</span>
+                <span class="tag">&lt;h3</span> <span class="atr">className</span>=<span class="str">"font-semibold text-gray-900 truncate"</span><span class="tag">&gt;</span>{ item.name }<span class="tag">&lt;/h3&gt;</span>
+                <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-sm text-gray-500 mt-1"</span><span class="tag">&gt;</span>{ item.category }<span class="tag">&lt;/p&gt;</span>
+
+                <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex items-center justify-between mt-3"</span><span class="tag">&gt;</span>
+                  <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex items-center gap-2 border border-gray-200 rounded-lg"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;button</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">updateQuantity</span>(item.id, item.quantity - <span class="num">1</span>) }
+                      <span class="atr">className</span>=<span class="str">"px-3 py-1 text-lg hover:bg-gray-50"</span><span class="tag">&gt;</span>−<span class="tag">&lt;/button&gt;</span>
+                    <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"w-8 text-center text-sm font-medium"</span><span class="tag">&gt;</span>{ item.quantity }<span class="tag">&lt;/span&gt;</span>
+                    <span class="tag">&lt;button</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">updateQuantity</span>(item.id, item.quantity + <span class="num">1</span>) }
+                      <span class="atr">className</span>=<span class="str">"px-3 py-1 text-lg hover:bg-gray-50"</span><span class="tag">&gt;</span>+<span class="tag">&lt;/button&gt;</span>
+                  <span class="tag">&lt;/div&gt;</span>
+
+                  <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"font-bold text-gray-900"</span><span class="tag">&gt;</span>
+                    { (item.price * item.quantity).<span class="fn">toFixed</span>(<span class="num">2</span>) } €
+                  <span class="tag">&lt;/span&gt;</span>
+                <span class="tag">&lt;/div&gt;</span>
+              <span class="tag">&lt;/div&gt;</span>
+
+              <span class="tag">&lt;button</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">removeItem</span>(item.id) }
+                <span class="atr">className</span>=<span class="str">"text-gray-300 hover:text-red-400 transition-colors self-start p-1"</span><span class="tag">&gt;</span>
+                ✕
+              <span class="tag">&lt;/button&gt;</span>
+
+            <span class="tag">&lt;/div&gt;</span>
+          ))}
+        <span class="tag">&lt;/div&gt;</span>
+
+        <span class="cmt">{/* Récapitulatif commande */}</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"bg-gray-50 rounded-2xl p-6 h-fit"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;h2</span> <span class="atr">className</span>=<span class="str">"font-bold text-lg mb-4"</span><span class="tag">&gt;</span>Récapitulatif<span class="tag">&lt;/h2&gt;</span>
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"space-y-3 text-sm mb-6"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex justify-between"</span><span class="tag">&gt;</span>
+              <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-gray-600"</span><span class="tag">&gt;</span>Sous-total<span class="tag">&lt;/span&gt;</span>
+              <span class="tag">&lt;span&gt;</span>{ total.<span class="fn">toFixed</span>(<span class="num">2</span>) } €<span class="tag">&lt;/span&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+            <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex justify-between"</span><span class="tag">&gt;</span>
+              <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-gray-600"</span><span class="tag">&gt;</span>Livraison<span class="tag">&lt;/span&gt;</span>
+              <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"text-green-600"</span><span class="tag">&gt;</span>Gratuite<span class="tag">&lt;/span&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+            <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex justify-between font-bold text-base pt-3 border-t"</span><span class="tag">&gt;</span>
+              <span class="tag">&lt;span&gt;</span>Total<span class="tag">&lt;/span&gt;</span>
+              <span class="tag">&lt;span&gt;</span>{ total.<span class="fn">toFixed</span>(<span class="num">2</span>) } €<span class="tag">&lt;/span&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+          <span class="tag">&lt;button</span> <span class="atr">className</span>=<span class="str">"w-full bg-gray-900 text-white py-4 rounded-xl font-semibold hover:bg-gray-700 transition-colors"</span><span class="tag">&gt;</span>
+            Passer la commande
+          <span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Cart</pre></div>
+    </div>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Manipuler des tableaux en état — les patterns essentiels</h4>
+    </div>
+    <p class="isolated-desc">Le panier repose sur 4 opérations fondamentales sur des tableaux en état. Ces exercices les isolent pour que tu les maîtrises avant de les combiner.</p>
+    <ul>
+      <li><strong>Ajouter sans dupliquer :</strong> un état tableau de couleurs. Un input + bouton "Ajouter". Si la couleur existe déjà → ne pas l'ajouter, afficher un message "déjà présente". Si nouvelle → l'ajouter à la fin. Utilise <code>.find()</code> pour vérifier.</li>
+      <li><strong>Supprimer par id :</strong> une liste de 5 tâches avec des IDs uniques. Bouton "Supprimer" sur chacune. Utilise <code>.filter()</code> — jamais <code>.splice()</code> sur le state directement. Observe la différence.</li>
+      <li><strong>Modifier un champ d'un objet dans un tableau :</strong> une liste de joueurs avec un score. Bouton "+10" sur chacun. Utilise <code>.map()</code> — si <code>item.id === id</code> retourne <code>{...item, score: item.score + 10}</code>, sinon retourne <code>item</code> inchangé.</li>
+      <li><strong>Calculs dérivés avec reduce :</strong> à partir d'un tableau d'items avec <code>prix</code> et <code>quantite</code>, calcule le total, le nombre total d'articles, et l'article le plus cher — tout avec <code>.reduce()</code>, sans boucle for, sans variable externe.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : implémente une <code>WatchList</code> de films. Ajout, suppression, toggle "vu/pas vu", modification de la note (1-5). Total de films, nombre de vus, moyenne des notes. Tout en useState, tout avec map/filter/reduce.</li>
+    </ul>
+  </div>
+</section>
+══════════════════════════════════════════ -->
+<section id="m12" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">12</span> Avancé · État Global</div>
+    <h2 class="module-title">Context API —<br><em>État Global du Panier</em></h2>
+    <p class="module-desc">Le problème : le panier doit être accessible depuis la Navbar (badge) ET depuis la page panier. On ne peut pas passer l'état via props sur autant de niveaux — on utilise le Context.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">12.1</span> Créer le CartContext</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/context/CartContext.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { createContext, useContext, useState } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="cmt">// 1. Créer le contexte (c'est un "canal" de communication)</span>
+<span class="kw">const</span> CartContext = <span class="fn">createContext</span>(<span class="kw">null</span>)
+
+<span class="cmt">// 2. Créer le Provider — il englobe l'appli et rend l'état disponible</span>
+<span class="kw">export function</span> <span class="fn">CartProvider</span>({ children }) {
+  <span class="kw">const</span> [cartItems, setCartItems] = <span class="fn">useState</span>([])
+
+  <span class="kw">const</span> <span class="fn">addToCart</span> = (product, quantity = <span class="num">1</span>) <span class="op">=&gt;</span> {
+    <span class="fn">setCartItems</span>(prev <span class="op">=&gt;</span> {
+      <span class="kw">const</span> existing = prev.<span class="fn">find</span>(item <span class="op">=&gt;</span> item.id === product.id)
+      <span class="kw">if</span> (existing) {
+        <span class="cmt">// Produit déjà dans le panier → augmenter la quantité</span>
+        <span class="kw">return</span> prev.<span class="fn">map</span>(item <span class="op">=&gt;</span>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
+        )
+      }
+      <span class="cmt">// Nouveau produit → l'ajouter à la fin du tableau</span>
+      <span class="kw">return</span> [...prev, { ...product, quantity }]
+    })
+  }
+
+  <span class="kw">const</span> <span class="fn">removeFromCart</span> = (productId) <span class="op">=&gt;</span> {
+    <span class="fn">setCartItems</span>(prev <span class="op">=&gt;</span> prev.<span class="fn">filter</span>(item <span class="op">=&gt;</span> item.id !== productId))
+  }
+
+  <span class="kw">const</span> <span class="fn">updateQuantity</span> = (productId, quantity) <span class="op">=&gt;</span> {
+    <span class="kw">if</span> (quantity <span class="op">&lt;</span> <span class="num">1</span>) { <span class="fn">removeFromCart</span>(productId); <span class="kw">return</span> }
+    <span class="fn">setCartItems</span>(prev <span class="op">=&gt;</span>
+      prev.<span class="fn">map</span>(item <span class="op">=&gt;</span> item.id === productId ? { ...item, quantity } : item)
+    )
+  }
+
+  <span class="kw">const</span> <span class="fn">clearCart</span> = () <span class="op">=&gt;</span> <span class="fn">setCartItems</span>([])
+
+  <span class="cmt">// Valeurs calculées dérivées de l'état</span>
+  <span class="kw">const</span> itemCount = cartItems.<span class="fn">reduce</span>((sum, item) <span class="op">=&gt;</span> sum + item.quantity, <span class="num">0</span>)
+  <span class="kw">const</span> total = cartItems.<span class="fn">reduce</span>((sum, item) <span class="op">=&gt;</span> sum + item.price * item.quantity, <span class="num">0</span>)
+
+  <span class="kw">return</span> (
+    <span class="cmt">{/* value = tout ce que les composants enfants peuvent consommer */}</span>
+    <span class="tag">&lt;CartContext.Provider</span> <span class="atr">value</span>={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, itemCount, total }}<span class="tag">&gt;</span>
+      { children }
+    <span class="tag">&lt;/CartContext.Provider&gt;</span>
+  )
+}
+
+<span class="cmt">// 3. Hook personnalisé pour consommer le contexte facilement</span>
+<span class="kw">export function</span> <span class="fn">useCart</span>() {
+  <span class="kw">const</span> context = <span class="fn">useContext</span>(CartContext)
+  <span class="kw">if</span> (!context) <span class="kw">throw new</span> Error(<span class="str">'useCart doit être utilisé dans CartProvider'</span>)
+  <span class="kw">return</span> context
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">12.2</span> Brancher le Provider et consommer le Context</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">main.jsx — entourer l'app avec le Provider</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> React <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> ReactDOM <span class="kw">from</span> <span class="str">'react-dom/client'</span>
+<span class="kw">import</span> App <span class="kw">from</span> <span class="str">'./App.jsx'</span>
+<span class="kw">import</span> { CartProvider } <span class="kw">from</span> <span class="str">'./context/CartContext.jsx'</span>
+<span class="kw">import</span> <span class="str">'./index.css'</span>
+
+ReactDOM.<span class="fn">createRoot</span>(document.<span class="fn">getElementById</span>(<span class="str">'root'</span>)).<span class="fn">render</span>(
+  <span class="tag">&lt;React.StrictMode&gt;</span>
+    <span class="cmt">{/* CartProvider englobe tout → le panier est accessible partout */}</span>
+    <span class="tag">&lt;CartProvider&gt;</span>
+      <span class="tag">&lt;App</span> <span class="tag">/&gt;</span>
+    <span class="tag">&lt;/CartProvider&gt;</span>
+  <span class="tag">&lt;/React.StrictMode&gt;</span>
+)
+
+<span class="cmt">// ── Dans la Navbar ─────────────────────────────────────────────</span>
+<span class="kw">import</span> { useCart } <span class="kw">from</span> <span class="str">'../../context/CartContext'</span>
+
+<span class="kw">function</span> <span class="fn">Navbar</span>() {
+  <span class="kw">const</span> { itemCount } = <span class="fn">useCart</span>()  <span class="cmt">// ← Un seul appel, tout est disponible</span>
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;nav&gt;</span>
+      <span class="tag">&lt;button</span> <span class="atr">className</span>=<span class="str">"relative"</span><span class="tag">&gt;</span>
+        🛒
+        { itemCount <span class="op">&gt;</span> <span class="num">0</span> <span class="op">&amp;&amp;</span> (
+          <span class="tag">&lt;span</span> <span class="atr">className</span>=<span class="str">"absolute -top-2 -right-2 bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"</span><span class="tag">&gt;</span>
+            { itemCount }
+          <span class="tag">&lt;/span&gt;</span>
+        )}
+      <span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/nav&gt;</span>
+  )
+}
+
+<span class="cmt">// ── Dans ProductCard ────────────────────────────────────────────</span>
+<span class="kw">function</span> <span class="fn">ProductCard</span>({ product }) {
+  <span class="kw">const</span> { addToCart } = <span class="fn">useCart</span>()
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="cmt">{/* ... */}</span>
+      <span class="tag">&lt;button</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">addToCart</span>(product) }<span class="tag">&gt;</span>
+        Ajouter au panier
+      <span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <strong>Persister le panier avec localStorage</strong>
+      Pour que le panier survive aux rechargements de page, utilise <code>localStorage</code>. Dans le CartProvider, initialise l'état depuis localStorage et synchronise-le à chaque changement avec un <code>useEffect</code>.
+    </div>
+  </div>
+
+  <div class="challenge">
+    <div class="challenge-header">
+      <span>EXERCICE 12</span>
+      <h4>Panier global fonctionnel</h4>
+    </div>
+    <ul>
+      <li>Connecte le bouton "Ajouter au panier" de ProductCard et de la page produit au Context</li>
+      <li>Affiche le badge avec le nombre d'articles dans la Navbar</li>
+      <li>Refactorise <code>Cart.jsx</code> pour utiliser <code>useCart()</code> au lieu de l'état local</li>
+      <li>Persiste le panier dans localStorage pour survivre au rechargement</li>
+      <li>Bonus : ajoute un mini-panier en dropdown dans la Navbar</li>
+    </ul>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Context API — partager l'état sans props drilling</h4>
+    </div>
+    <p class="isolated-desc">Le Context est simple en théorie mais difficile à architecturer correctement. Ces exercices te font construire des contextes variés pour solidifier le pattern, hors e-commerce.</p>
+    <ul>
+      <li><strong>ThemeContext minimal :</strong> crée un contexte avec une valeur <code>'light'</code> ou <code>'dark'</code> et une fonction pour basculer. Entoure l'app avec le Provider. Consomme-le dans 3 composants différents à des niveaux différents dans l'arbre. Observe qu'aucune prop n'est passée manuellement.</li>
+      <li><strong>LanguageContext :</strong> un contexte avec <code>lang</code> ('fr' ou 'en') et <code>setLang</code>. Deux boutons de sélection de langue n'importe où dans l'arbre. Un composant affiche "Bonjour" ou "Hello" selon le contexte. Un autre affiche "Panier" ou "Cart".</li>
+      <li><strong>Erreur classique :</strong> essaie d'utiliser <code>useContext(MonContext)</code> dans un composant qui est EN DEHORS du Provider correspondant. Lis l'erreur. Comprends pourquoi l'ordre dans l'arbre est crucial.</li>
+      <li><strong>Context vs prop :</strong> crée un composant imbriqué à 4 niveaux de profondeur. Passe d'abord une valeur par props à travers les 4 niveaux (props drilling). Ensuite, refactorise avec un Context. Ressens concrètement la différence de verbosité.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un <code>NotifContext</code> qui permet d'afficher des notifications toast depuis n'importe quel composant de l'appli. Le Provider gère un tableau de notifs avec <code>addNotif(message, type)</code> et <code>removeNotif(id)</code>. Un composant <code>ToastContainer</code> les affiche en bas de l'écran.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MODULE 13 — AUTH
+══════════════════════════════════════════ -->
+<section id="m13" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">13</span> Avancé · Authentification</div>
+    <h2 class="module-title">Authentification —<br><em>Connexion / Inscription</em></h2>
+    <p class="module-desc">On implémente le même pattern que le panier : un AuthContext qui gère l'état de connexion, et des routes protégées qui redirigent les non-connectés.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">13.1</span> AuthContext</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/context/AuthContext.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { createContext, useContext, useState } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="kw">const</span> AuthContext = <span class="fn">createContext</span>(<span class="kw">null</span>)
+
+<span class="kw">export function</span> <span class="fn">AuthProvider</span>({ children }) {
+  <span class="cmt">// Initialiser depuis localStorage pour persister la session</span>
+  <span class="kw">const</span> [user, setUser] = <span class="fn">useState</span>(() <span class="op">=&gt;</span> {
+    <span class="kw">const</span> saved = localStorage.<span class="fn">getItem</span>(<span class="str">'user'</span>)
+    <span class="kw">return</span> saved ? <span class="fn">JSON.parse</span>(saved) : <span class="kw">null</span>
+  })
+
+  <span class="kw">const</span> <span class="fn">login</span> = <span class="kw">async</span> (email, password) <span class="op">=&gt;</span> {
+    <span class="cmt">// Simulation d'un appel API de connexion</span>
+    <span class="cmt">// En production : appel fetch vers ton backend</span>
+    <span class="kw">if</span> (email === <span class="str">'admin@shop.com'</span> <span class="op">&amp;&amp;</span> password === <span class="str">'admin'</span>) {
+      <span class="kw">const</span> userData = { id: <span class="num">1</span>, email, name: <span class="str">'Admin'</span>, role: <span class="str">'admin'</span> }
+      setUser(userData)
+      localStorage.<span class="fn">setItem</span>(<span class="str">'user'</span>, <span class="fn">JSON.stringify</span>(userData))
+      <span class="kw">return</span> { success: <span class="kw">true</span> }
+    }
+    <span class="kw">if</span> (email <span class="op">&amp;&amp;</span> password) {
+      <span class="kw">const</span> userData = { id: <span class="num">2</span>, email, name: email.<span class="fn">split</span>(<span class="str">'@'</span>)[<span class="num">0</span>], role: <span class="str">'user'</span> }
+      setUser(userData)
+      localStorage.<span class="fn">setItem</span>(<span class="str">'user'</span>, <span class="fn">JSON.stringify</span>(userData))
+      <span class="kw">return</span> { success: <span class="kw">true</span> }
+    }
+    <span class="kw">return</span> { success: <span class="kw">false</span>, error: <span class="str">'Email ou mot de passe incorrect'</span> }
+  }
+
+  <span class="kw">const</span> <span class="fn">logout</span> = () <span class="op">=&gt;</span> {
+    setUser(<span class="kw">null</span>)
+    localStorage.<span class="fn">removeItem</span>(<span class="str">'user'</span>)
+  }
+
+  <span class="kw">const</span> isAdmin = user?.role === <span class="str">'admin'</span>
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;AuthContext.Provider</span> <span class="atr">value</span>={{ user, login, logout, isAdmin, isLoggedIn: !!user }}<span class="tag">&gt;</span>
+      { children }
+    <span class="tag">&lt;/AuthContext.Provider&gt;</span>
+  )
+}
+
+<span class="kw">export const</span> <span class="fn">useAuth</span> = () <span class="op">=&gt;</span> <span class="fn">useContext</span>(AuthContext)</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">13.2</span> Formulaire de connexion</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/pages/Login.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { useNavigate, Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+<span class="kw">import</span> { useAuth } <span class="kw">from</span> <span class="str">'../context/AuthContext'</span>
+
+<span class="kw">function</span> <span class="fn">Login</span>() {
+  <span class="kw">const</span> [email, setEmail] = <span class="fn">useState</span>(<span class="str">''</span>)
+  <span class="kw">const</span> [password, setPassword] = <span class="fn">useState</span>(<span class="str">''</span>)
+  <span class="kw">const</span> [error, setError] = <span class="fn">useState</span>(<span class="str">''</span>)
+  <span class="kw">const</span> [loading, setLoading] = <span class="fn">useState</span>(<span class="kw">false</span>)
+
+  <span class="kw">const</span> { login } = <span class="fn">useAuth</span>()
+  <span class="kw">const</span> navigate = <span class="fn">useNavigate</span>()
+
+  <span class="kw">const</span> <span class="fn">handleSubmit</span> = <span class="kw">async</span> (e) <span class="op">=&gt;</span> {
+    e.<span class="fn">preventDefault</span>()  <span class="cmt">// Empêcher le rechargement de page natif</span>
+    <span class="fn">setError</span>(<span class="str">''</span>)
+    <span class="fn">setLoading</span>(<span class="kw">true</span>)
+
+    <span class="kw">const</span> result = <span class="kw">await</span> <span class="fn">login</span>(email, password)
+
+    <span class="kw">if</span> (result.success) {
+      <span class="fn">navigate</span>(<span class="str">'/'</span>)  <span class="cmt">// Rediriger vers l'accueil</span>
+    } <span class="kw">else</span> {
+      <span class="fn">setError</span>(result.error)
+    }
+    <span class="fn">setLoading</span>(<span class="kw">false</span>)
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"min-h-screen flex items-center justify-center bg-gray-50 px-4"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"w-full max-w-md bg-white rounded-2xl shadow-lg p-8"</span><span class="tag">&gt;</span>
+
+        <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-2xl font-bold text-gray-900 mb-2"</span><span class="tag">&gt;</span>Connexion<span class="tag">&lt;/h1&gt;</span>
+        <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-gray-500 text-sm mb-8"</span><span class="tag">&gt;</span>
+          Test admin : admin@shop.com / admin
+        <span class="tag">&lt;/p&gt;</span>
+
+        <span class="cmt">{/* Affichage erreur */}</span>
+        { error <span class="op">&amp;&amp;</span> (
+          <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"mb-4 p-3 bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg"</span><span class="tag">&gt;</span>
+            { error }
+          <span class="tag">&lt;/div&gt;</span>
+        )}
+
+        <span class="tag">&lt;form</span> <span class="atr">onSubmit</span>={ handleSubmit } <span class="atr">className</span>=<span class="str">"space-y-5"</span><span class="tag">&gt;</span>
+
+          <span class="tag">&lt;div&gt;</span>
+            <span class="tag">&lt;label</span> <span class="atr">className</span>=<span class="str">"block text-sm font-medium text-gray-700 mb-1"</span><span class="tag">&gt;</span>Email<span class="tag">&lt;/label&gt;</span>
+            <span class="tag">&lt;input</span>
+              <span class="atr">type</span>=<span class="str">"email"</span>
+              <span class="atr">value</span>={ email }
+              <span class="atr">onChange</span>={ e <span class="op">=&gt;</span> <span class="fn">setEmail</span>(e.target.value) }
+              <span class="atr">required</span>
+              <span class="atr">className</span>=<span class="str">"w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"</span>
+              <span class="atr">placeholder</span>=<span class="str">"votre@email.com"</span>
+            <span class="tag">/&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="tag">&lt;div&gt;</span>
+            <span class="tag">&lt;label</span> <span class="atr">className</span>=<span class="str">"block text-sm font-medium text-gray-700 mb-1"</span><span class="tag">&gt;</span>Mot de passe<span class="tag">&lt;/label&gt;</span>
+            <span class="tag">&lt;input</span>
+              <span class="atr">type</span>=<span class="str">"password"</span>
+              <span class="atr">value</span>={ password }
+              <span class="atr">onChange</span>={ e <span class="op">=&gt;</span> <span class="fn">setPassword</span>(e.target.value) }
+              <span class="atr">required</span>
+              <span class="atr">className</span>=<span class="str">"w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"</span>
+              <span class="atr">placeholder</span>=<span class="str">"••••••••"</span>
+            <span class="tag">/&gt;</span>
+          <span class="tag">&lt;/div&gt;</span>
+
+          <span class="tag">&lt;button</span>
+            <span class="atr">type</span>=<span class="str">"submit"</span>
+            <span class="atr">disabled</span>={ loading }
+            <span class="atr">className</span>=<span class="str">"w-full bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-gray-700 transition-colors disabled:opacity-50"</span>
+          <span class="tag">&gt;</span>
+            { loading ? <span class="str">"Connexion..."</span> : <span class="str">"Se connecter"</span> }
+          <span class="tag">&lt;/button&gt;</span>
+
+        <span class="tag">&lt;/form&gt;</span>
+
+        <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-center text-sm text-gray-500 mt-6"</span><span class="tag">&gt;</span>
+          Pas encore de compte ?{' '}
+          <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/register"</span> <span class="atr">className</span>=<span class="str">"text-blue-600 font-medium hover:underline"</span><span class="tag">&gt;</span>
+            S'inscrire
+          <span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;/p&gt;</span>
+
+      <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Login</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">13.3</span> Route protégée</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/components/ProtectedRoute.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { Navigate } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+<span class="kw">import</span> { useAuth } <span class="kw">from</span> <span class="str">'../context/AuthContext'</span>
+
+<span class="cmt">// Composant wrapper : protège une route selon les droits</span>
+<span class="kw">function</span> <span class="fn">ProtectedRoute</span>({ children, adminOnly = <span class="kw">false</span> }) {
+  <span class="kw">const</span> { isLoggedIn, isAdmin } = <span class="fn">useAuth</span>()
+
+  <span class="cmt">// Pas connecté → rediriger vers login</span>
+  <span class="kw">if</span> (!isLoggedIn) {
+    <span class="kw">return</span> <span class="tag">&lt;Navigate</span> <span class="atr">to</span>=<span class="str">"/login"</span> <span class="atr">replace</span> <span class="tag">/&gt;</span>
+  }
+
+  <span class="cmt">// Connecté mais pas admin sur une route admin</span>
+  <span class="kw">if</span> (adminOnly <span class="op">&amp;&amp;</span> !isAdmin) {
+    <span class="kw">return</span> <span class="tag">&lt;Navigate</span> <span class="atr">to</span>=<span class="str">"/"</span> <span class="atr">replace</span> <span class="tag">/&gt;</span>
+  }
+
+  <span class="cmt">// Autorisé → afficher la page normalement</span>
+  <span class="kw">return</span> children
+}
+
+<span class="cmt">// ── Dans App.jsx ───────────────────────────────────────────────</span>
+<span class="tag">&lt;Route</span> <span class="atr">path</span>=<span class="str">"admin"</span>
+  <span class="atr">element</span>={
+    <span class="tag">&lt;ProtectedRoute</span> <span class="atr">adminOnly</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;Admin</span> <span class="tag">/&gt;</span>
+    <span class="tag">&lt;/ProtectedRoute&gt;</span>
+  }
+<span class="tag">/&gt;</span></pre></div>
+    </div>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Formulaires &amp; authentification — les patterns clés</h4>
+    </div>
+    <p class="isolated-desc">Les formulaires React ont leurs propres règles. Ces exercices couvrent les cas qui font trébucher — validation, états multiples, soumission asynchrone — dans un contexte simple.</p>
+    <ul>
+      <li><strong>Formulaire contrôlé complet :</strong> un formulaire d'inscription avec 4 champs (prénom, email, mot de passe, confirmation). Chaque champ est contrôlé par un state. Soumission avec <code>onSubmit</code> + <code>e.preventDefault()</code>. Affiche les valeurs dans la console.</li>
+      <li><strong>Validation en temps réel :</strong> sur le champ email, affiche "Format invalide" en rouge si la valeur ne contient pas "@". Sur le mot de passe, affiche un indicateur de force (faible / moyen / fort) selon la longueur. La validation s'active seulement après que l'utilisateur a commencé à taper (<code>touched</code> state).</li>
+      <li><strong>Confirmation de mot de passe :</strong> deux champs "Mot de passe" et "Confirmer". Le bouton "Valider" est désactivé si les deux champs ne correspondent pas. Affiche un message d'erreur clair si l'utilisateur essaie quand même.</li>
+      <li><strong>État de soumission :</strong> simule un appel API avec <code>await new Promise(r => setTimeout(r, 1500))</code>. Pendant ce délai : bouton désactivé + texte "Chargement...". Après : affiche "Succès ✓" ou une erreur selon un booléen aléatoire (<code>Math.random() > 0.5</code>).</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : crée un formulaire de contact complet (nom, email, sujet, message) avec validation de chaque champ, état de soumission, et un message de succès affiché après envoi. Zéro bibliothèque — uniquement useState et les handlers natifs.</li>
+    </ul>
+  </div>
+</section>
+══════════════════════════════════════════ -->
+<section id="m14" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">14</span> Avancé · Dashboard Admin</div>
+    <h2 class="module-title">Dashboard<br><em>Administrateur</em></h2>
+    <p class="module-desc">Le dashboard admin permet de gérer les produits et visualiser les commandes. On consolide ici tous les patterns appris : état, rendu conditionnel, formulaires.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">14.1</span> Layout admin avec onglets</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">src/pages/Admin.jsx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="cmt">// Données mock — en prod : fetch depuis une vraie API</span>
+<span class="kw">const</span> mockOrders = [
+  { id: <span class="str">'#1042'</span>, customer: <span class="str">'Marie Dupont'</span>, total: <span class="num">189.90</span>, status: <span class="str">'livré'</span>, date: <span class="str">'2024-01-15'</span> },
+  { id: <span class="str">'#1043'</span>, customer: <span class="str">'Pierre Martin'</span>, total: <span class="num">89.99</span>, status: <span class="str">'en cours'</span>, date: <span class="str">'2024-01-16'</span> },
+]
+
+<span class="kw">const</span> STATUS_COLORS = {
+  <span class="str">'livré'</span>:     <span class="str">'bg-green-100 text-green-700'</span>,
+  <span class="str">'en cours'</span>:  <span class="str">'bg-yellow-100 text-yellow-700'</span>,
+  <span class="str">'annulé'</span>:    <span class="str">'bg-red-100 text-red-700'</span>,
+}
+
+<span class="kw">function</span> <span class="fn">Admin</span>() {
+  <span class="kw">const</span> [activeTab, setActiveTab] = <span class="fn">useState</span>(<span class="str">'overview'</span>)
+
+  <span class="kw">const</span> tabs = [
+    { id: <span class="str">'overview'</span>, label: <span class="str">'Vue d\'ensemble'</span> },
+    { id: <span class="str">'products'</span>, label: <span class="str">'Produits'</span> },
+    { id: <span class="str">'orders'</span>, label: <span class="str">'Commandes'</span> },
+  ]
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-7xl mx-auto px-4 py-8"</span><span class="tag">&gt;</span>
+
+      <span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-2xl font-bold mb-6"</span><span class="tag">&gt;</span>Dashboard Admin<span class="tag">&lt;/h1&gt;</span>
+
+      <span class="cmt">{/* Onglets de navigation */}</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex border-b border-gray-200 mb-8"</span><span class="tag">&gt;</span>
+        { tabs.<span class="fn">map</span>(tab <span class="op">=&gt;</span> (
+          <span class="tag">&lt;button</span>
+            <span class="atr">key</span>={ tab.id }
+            <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setActiveTab</span>(tab.id) }
+            <span class="atr">className</span>={ activeTab === tab.id
+              ? <span class="str">"px-6 py-3 text-sm font-medium text-blue-600 border-b-2 border-blue-600 -mb-px"</span>
+              : <span class="str">"px-6 py-3 text-sm font-medium text-gray-500 hover:text-gray-700"</span>
+            }
+          <span class="tag">&gt;</span>
+            { tab.label }
+          <span class="tag">&lt;/button&gt;</span>
+        ))}
+      <span class="tag">&lt;/div&gt;</span>
+
+      <span class="cmt">{/* Contenu selon l'onglet actif */}</span>
+      { activeTab === <span class="str">'overview'</span> <span class="op">&amp;&amp;</span> (
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-2 md:grid-cols-4 gap-4"</span><span class="tag">&gt;</span>
+          { [
+            { label: <span class="str">'Commandes'</span>, value: <span class="str">'142'</span>, icon: <span class="str">'📦'</span>, color: <span class="str">'bg-blue-50'</span> },
+            { label: <span class="str">'Revenus'</span>, value: <span class="str">'12 480 €'</span>, icon: <span class="str">'💶'</span>, color: <span class="str">'bg-green-50'</span> },
+            { label: <span class="str">'Clients'</span>, value: <span class="str">'89'</span>, icon: <span class="str">'👥'</span>, color: <span class="str">'bg-purple-50'</span> },
+            { label: <span class="str">'Produits'</span>, value: <span class="str">'34'</span>, icon: <span class="str">'🛍️'</span>, color: <span class="str">'bg-amber-50'</span> },
+          ].<span class="fn">map</span>(stat <span class="op">=&gt;</span> (
+            <span class="tag">&lt;div</span> <span class="atr">key</span>={ stat.label } <span class="atr">className</span>={`${ stat.color } rounded-xl p-5`}<span class="tag">&gt;</span>
+              <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-2xl mb-1"</span><span class="tag">&gt;</span>{ stat.icon }<span class="tag">&lt;/p&gt;</span>
+              <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-2xl font-bold text-gray-900"</span><span class="tag">&gt;</span>{ stat.value }<span class="tag">&lt;/p&gt;</span>
+              <span class="tag">&lt;p</span> <span class="atr">className</span>=<span class="str">"text-sm text-gray-500"</span><span class="tag">&gt;</span>{ stat.label }<span class="tag">&lt;/p&gt;</span>
+            <span class="tag">&lt;/div&gt;</span>
+          ))}
+        <span class="tag">&lt;/div&gt;</span>
+      )}
+
+      { activeTab === <span class="str">'orders'</span> <span class="op">&amp;&amp;</span> (
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"bg-white border border-gray-200 rounded-xl overflow-hidden"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;table</span> <span class="atr">className</span>=<span class="str">"w-full text-sm"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;thead</span> <span class="atr">className</span>=<span class="str">"bg-gray-50 border-b border-gray-200"</span><span class="tag">&gt;</span>
+              <span class="tag">&lt;tr&gt;</span>
+                { [<span class="str">'Commande'</span>, <span class="str">'Client'</span>, <span class="str">'Date'</span>, <span class="str">'Total'</span>, <span class="str">'Statut'</span>].<span class="fn">map</span>(h <span class="op">=&gt;</span> (
+                  <span class="tag">&lt;th</span> <span class="atr">key</span>={h} <span class="atr">className</span>=<span class="str">"px-4 py-3 text-left font-medium text-gray-500 text-xs uppercase tracking-wide"</span><span class="tag">&gt;</span>{ h }<span class="tag">&lt;/th&gt;</span>
+                ))}
+              <span class="tag">&lt;/tr&gt;</span>
+            <span class="tag">&lt;/thead&gt;</span>
+            <span class="tag">&lt;tbody&gt;</span>
+              { mockOrders.<span class="fn">map</span>(order <span class="op">=&gt;</span> (
+                <span class="tag">&lt;tr</span> <span class="atr">key</span>={ order.id } <span class="atr">className</span>=<span class="str">"border-b border-gray-100 hover:bg-gray-50"</span><span class="tag">&gt;</span>
+                  <span class="tag">&lt;td</span> <span class="atr">className</span>=<span class="str">"px-4 py-3 font-mono font-medium"</span><span class="tag">&gt;</span>{ order.id }<span class="tag">&lt;/td&gt;</span>
+                  <span class="tag">&lt;td</span> <span class="atr">className</span>=<span class="str">"px-4 py-3"</span><span class="tag">&gt;</span>{ order.customer }<span class="tag">&lt;/td&gt;</span>
+                  <span class="tag">&lt;td</span> <span class="atr">className</span>=<span class="str">"px-4 py-3 text-gray-500"</span><span class="tag">&gt;</span>{ order.date }<span class="tag">&lt;/td&gt;</span>
+                  <span class="tag">&lt;td</span> <span class="atr">className</span>=<span class="str">"px-4 py-3 font-medium"</span><span class="tag">&gt;</span>{ order.total.<span class="fn">toFixed</span>(<span class="num">2</span>) } €<span class="tag">&lt;/td&gt;</span>
+                  <span class="tag">&lt;td</span> <span class="atr">className</span>=<span class="str">"px-4 py-3"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;span</span> <span class="atr">className</span>={`px-2 py-1 rounded-full text-xs font-medium ${ STATUS_COLORS[order.status] }`}<span class="tag">&gt;</span>
+                      { order.status }
+                    <span class="tag">&lt;/span&gt;</span>
+                  <span class="tag">&lt;/td&gt;</span>
+                <span class="tag">&lt;/tr&gt;</span>
+              ))}
+            <span class="tag">&lt;/tbody&gt;</span>
+          <span class="tag">&lt;/table&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+      )}
+
+    <span class="tag">&lt;/div&gt;</span>
+  )
+}
+
+<span class="kw">export default</span> Admin</pre></div>
+    </div>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Interfaces avec onglets, tableaux &amp; CRUD</h4>
+    </div>
+    <p class="isolated-desc">Le dashboard combine des patterns UI avancés — onglets, tableaux interactifs, formulaires CRUD. Ces exercices les isolent pour que tu puisses les réutiliser dans n'importe quel projet.</p>
+    <ul>
+      <li><strong>Onglets génériques :</strong> crée un composant <code>Tabs</code> réutilisable qui prend un tableau <code>[{ id, label, content }]</code> en prop. L'onglet actif est géré en interne par un useState. Utilise-le deux fois sur la même page avec des contenus différents.</li>
+      <li><strong>Tableau triable :</strong> un tableau de 8 employés (nom, département, salaire, date d'entrée). Clic sur un en-tête de colonne → tri ascendant. Deuxième clic → tri descendant. Troisième clic → retour à l'ordre original. Affiche une flèche ↑↓ selon le tri actif.</li>
+      <li><strong>CRUD complet :</strong> une liste de contacts (nom, email, téléphone) entièrement gérable : ajout via un formulaire, modification inline (clic sur "Éditer" → les cellules deviennent des inputs), suppression avec confirmation ("Êtes-vous sûr ?"). Tout en useState, données en mémoire.</li>
+      <li><strong>Recherche globale :</strong> dans le tableau CRUD, ajoute un input de recherche qui filtre les contacts par nom OU email OU téléphone en temps réel. Mets en surbrillance le terme recherché dans les résultats (bonus : avec <code>String.replace()</code> et un span coloré).</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : construis un mini-dashboard avec 3 onglets (Utilisateurs, Produits, Stats). L'onglet Utilisateurs affiche un tableau CRUD complet. L'onglet Stats affiche 4 cartes de métriques calculées depuis les données. Tout le state géré localement, sans Context.</li>
+    </ul>
+  </div>
+</section>
+══════════════════════════════════════════ -->
+<section id="m15" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">15</span> Finalisation · Responsive</div>
+    <h2 class="module-title">Responsive<br><em>Design Mobile-First</em></h2>
+    <p class="module-desc">Tailwind utilise une approche <strong>mobile-first</strong> : les classes sans préfixe s'appliquent sur mobile, et les préfixes <code>sm:</code>, <code>md:</code>, <code>lg:</code> ajoutent des styles pour les écrans plus larges.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">15.1</span> Les breakpoints Tailwind</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Préfixe</th><th>Largeur min</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>(aucun)</td><td>0px</td><td>Tous les écrans (base mobile)</td></tr>
+          <tr><td>sm:</td><td>640px</td><td>Grands smartphones</td></tr>
+          <tr><td>md:</td><td>768px</td><td>Tablettes</td></tr>
+          <tr><td>lg:</td><td>1024px</td><td>Laptops</td></tr>
+          <tr><td>xl:</td><td>1280px</td><td>Grands écrans</td></tr>
+          <tr><td>2xl:</td><td>1536px</td><td>Très grands écrans</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Exemples responsive dans le projet</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt">// Grille : 1 col mobile → 2 cols tablette → 3 cols desktop</span>
+<span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"</span><span class="tag">&gt;</span>
+
+<span class="cmt">// Masquer sur mobile, afficher sur desktop</span>
+<span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"hidden lg:block"</span><span class="tag">&gt;</span>Sidebar<span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">// Flex colonne sur mobile, ligne sur desktop</span>
+<span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"flex flex-col md:flex-row gap-8"</span><span class="tag">&gt;</span>
+
+<span class="cmt">// Texte plus grand sur grands écrans</span>
+<span class="tag">&lt;h1</span> <span class="atr">className</span>=<span class="str">"text-3xl md:text-5xl lg:text-7xl font-bold"</span><span class="tag">&gt;</span>
+
+<span class="cmt">// Padding adaptatif selon l'écran</span>
+<span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"px-4 sm:px-6 lg:px-8"</span><span class="tag">&gt;</span>
+
+<span class="cmt">// Navbar : bouton hamburger visible seulement sur mobile</span>
+<span class="tag">&lt;button</span> <span class="atr">className</span>=<span class="str">"block lg:hidden"</span><span class="tag">&gt;</span>☰<span class="tag">&lt;/button&gt;</span></pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">15.2</span> Menu hamburger pour mobile</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Navbar responsive avec menu mobile</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+
+<span class="kw">function</span> <span class="fn">Navbar</span>() {
+  <span class="kw">const</span> [menuOpen, setMenuOpen] = <span class="fn">useState</span>(<span class="kw">false</span>)
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;nav</span> <span class="atr">className</span>=<span class="str">"bg-white border-b"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"max-w-7xl mx-auto px-4 flex items-center justify-between h-16"</span><span class="tag">&gt;</span>
+
+        <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/"</span> <span class="atr">className</span>=<span class="str">"font-bold text-xl"</span><span class="tag">&gt;</span>DécoShop<span class="tag">&lt;/Link&gt;</span>
+
+        <span class="cmt">{/* Liens desktop — cachés sur mobile */}</span>
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"hidden md:flex gap-8"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/catalog"</span><span class="tag">&gt;</span>Catalogue<span class="tag">&lt;/Link&gt;</span>
+          <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/cart"</span><span class="tag">&gt;</span>Panier<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+
+        <span class="cmt">{/* Bouton hamburger — visible seulement sur mobile */}</span>
+        <span class="tag">&lt;button</span>
+          <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setMenuOpen</span>(!menuOpen) }
+          <span class="atr">className</span>=<span class="str">"md:hidden p-2 text-gray-600"</span>
+        <span class="tag">&gt;</span>
+          { menuOpen ? <span class="str">'✕'</span> : <span class="str">'☰'</span> }
+        <span class="tag">&lt;/button&gt;</span>
+
+      <span class="tag">&lt;/div&gt;</span>
+
+      <span class="cmt">{/* Menu mobile déroulant */}</span>
+      { menuOpen <span class="op">&amp;&amp;</span> (
+        <span class="tag">&lt;div</span> <span class="atr">className</span>=<span class="str">"md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/catalog"</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setMenuOpen</span>(<span class="kw">false</span>) }
+            <span class="atr">className</span>=<span class="str">"block py-2 text-gray-700"</span><span class="tag">&gt;</span>Catalogue<span class="tag">&lt;/Link&gt;</span>
+          <span class="tag">&lt;Link</span> <span class="atr">to</span>=<span class="str">"/cart"</span> <span class="atr">onClick</span>={ () <span class="op">=&gt;</span> <span class="fn">setMenuOpen</span>(<span class="kw">false</span>) }
+            <span class="atr">className</span>=<span class="str">"block py-2 text-gray-700"</span><span class="tag">&gt;</span>Panier<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+      )}
+
+    <span class="tag">&lt;/nav&gt;</span>
+  )
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Responsive Tailwind — penser mobile-first</h4>
+    </div>
+    <p class="isolated-desc">Le responsive est un réflexe qui s'acquiert en pratiquant sur des layouts variés. Ces exercices te forcent à penser en mobile-first, pas à "corriger le desktop après".</p>
+    <ul>
+      <li><strong>Page de blog :</strong> en commençant par mobile (1 colonne, tout empilé), construis un layout qui devient 2 colonnes sur tablette et 3 sur desktop. Ajoute une sidebar qui disparaît sur mobile (<code>hidden lg:block</code>). Redimensionne ta fenêtre pour vérifier chaque breakpoint.</li>
+      <li><strong>Navbar mobile-first :</strong> commence par une navbar mobile (logo centré, hamburger). Ajoute les classes <code>md:</code> pour la version desktop (logo à gauche, liens à droite). Ne touche jamais au HTML — seulement aux classes Tailwind.</li>
+      <li><strong>Typographie responsive :</strong> un titre qui passe de <code>text-2xl</code> sur mobile à <code>text-4xl</code> sur tablette à <code>text-6xl</code> sur desktop. Un paragraphe qui passe de <code>text-sm</code> à <code>text-base</code> à <code>text-lg</code>. Observe l'impact visuel à chaque breakpoint.</li>
+      <li><strong>Breakpoint custom en v4 :</strong> dans <code>index.css</code>, définis un breakpoint personnalisé avec <code>@custom-variant tablet (&amp;:is(*)) { @media (min-width: 900px) { @slot } }</code>. Utilise-le dans un composant. Constate que Tailwind v4 permet des breakpoints custom sans config JS.</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche</div>
+    <ul>
+      <li>Sans regarder : prends n'importe quelle page du projet e-commerce et rends-la parfaitement lisible sur un écran de 375px (iPhone SE) sans changer le HTML — uniquement en ajoutant ou modifiant des classes Tailwind responsive. Teste avec les DevTools du navigateur.</li>
+    </ul>
+  </div>
+</section>
+══════════════════════════════════════════ -->
+<section id="m16" class="content-section">
+  <div class="module-header">
+    <div class="module-badge"><span class="badge-num">16</span> Finalisation · Déploiement</div>
+    <h2 class="module-title">Optimisation &amp;<br><em>Déploiement</em></h2>
+    <p class="module-desc">Le site est prêt. On optimise le code, on build pour la production, et on déploie sur Vercel en quelques minutes.</p>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">16.1</span> Build de production</h3>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">Terminal</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre><span class="cmt"># Build optimisé pour la production
+# Vite va : minifier, tree-shaker, optimiser les images</span>
+npm run build
+
+<span class="cmt"># Le dossier /dist est créé — c'est ce qu'on déploie</span>
+<span class="cmt"># Prévisualiser le build localement :</span>
+npm run preview</pre></div>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h3 class="lesson-title"><span class="lt-num">16.2</span> Déploiement sur Vercel</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">Pousse ton code sur GitHub : <strong>crée un repo public et push ton projet</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">Va sur <strong>vercel.com</strong>, crée un compte gratuit et clique "New Project"</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">Importe ton repo GitHub — Vercel <strong>détecte automatiquement</strong> Vite + React</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">Clique "Deploy" — le site est en ligne en <strong>moins de 2 minutes</strong> sur une URL Vercel</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">À chaque <code>git push</code>, Vercel <strong>redéploie automatiquement</strong> — zéro configuration supplémentaire</div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon">🌐</div>
+      <div class="callout-body">
+        <strong>Configuration du routing côté serveur</strong>
+        Avec React Router, si un utilisateur accède directement à <code>/catalog</code>, le serveur cherche un fichier <code>catalog.html</code> qui n'existe pas. Sur Vercel, crée un fichier <code>vercel.json</code> à la racine du projet pour rediriger toutes les routes vers <code>index.html</code>.
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">vercel.json — redirection SPA</span>
+        <button class="copy-btn" onclick="copyCode(this)">copier</button>
+      </div>
+      <div class="code-body"><pre>{
+  <span class="str">"rewrites"</span>: [
+    { <span class="str">"source"</span>: <span class="str">"/(.*)"</span>, <span class="str">"destination"</span>: <span class="str">"/index.html"</span> }
+  ]
+}</pre></div>
+    </div>
+  </div>
+
+  <div class="project-block">
+    <div class="project-block-header">
+      <span class="pb-badge">PROJET FINAL</span>
+      <h4>Checklist avant déploiement</h4>
+    </div>
+    <p>Vérifie chaque point avant de mettre en ligne :</p>
+    <ul>
+      <li>Toutes les pages sont accessibles et fonctionnelles</li>
+      <li>Le panier fonctionne depuis n'importe quelle page</li>
+      <li>La page produit affiche le bon produit via l'URL</li>
+      <li>La connexion admin redirige vers le dashboard</li>
+      <li>Le site est lisible sur mobile (iPhone, Android)</li>
+      <li>Pas d'erreurs dans la console du navigateur</li>
+      <li>Les images se chargent correctement</li>
+      <li>Le fichier <code>vercel.json</code> est présent</li>
+    </ul>
+  </div>
+
+  <div class="section-divider">Et après ?</div>
+
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <span class="c-icon">🔄</span>
+      <h4>Zustand ou Redux</h4>
+      <p>Pour des états globaux plus complexes que Context, Zustand est plus simple et performant.</p>
+    </div>
+    <div class="concept-card">
+      <span class="c-icon">🗄️</span>
+      <h4>Supabase / Firebase</h4>
+      <p>Base de données, authentification réelle et API REST/GraphQL sans backend custom.</p>
+    </div>
+    <div class="concept-card">
+      <span class="c-icon">💳</span>
+      <h4>Stripe</h4>
+      <p>Intégrer le vrai paiement en ligne — Stripe a un SDK React officiel très bien documenté.</p>
+    </div>
+    <div class="concept-card">
+      <span class="c-icon">⚡</span>
+      <h4>Next.js</h4>
+      <p>Passer à Next.js pour le SSR, l'optimisation SEO, et les Server Components.</p>
+    </div>
+    <div class="concept-card">
+      <span class="c-icon">🧪</span>
+      <h4>Tests (Vitest)</h4>
+      <p>Tester les composants avec React Testing Library pour du code fiable.</p>
+    </div>
+    <div class="concept-card">
+      <span class="c-icon">📦</span>
+      <h4>TypeScript</h4>
+      <p>Ajouter le typage statique à React pour éviter les bugs et améliorer l'autocomplétion.</p>
+    </div>
+  </div>
+
+  <div class="isolated">
+    <div class="isolated-header">
+      <span class="iso-badge">PRATIQUE ISOLÉE</span>
+      <h4>Audit final — solidifier avant de passer à la suite</h4>
+    </div>
+    <p class="isolated-desc">Avant de passer aux étapes suivantes (TypeScript, Next.js, backend), ces exercices vérifient que les fondations sont vraiment solides. Ce sont des reproductions complètes, hors e-commerce.</p>
+    <ul>
+      <li><strong>Clone simplifié :</strong> reproduis une page que tu connais bien — la page d'accueil de GitHub, de Notion, ou de n'importe quel site — en React + Tailwind. Pas de fonctionnalités, juste le design statique. Objectif : mesurer ta vitesse et ta fluidité avec Tailwind.</li>
+      <li><strong>App from scratch :</strong> construis une mini-appli de gestion de budget (dépenses + revenus, total, filtrage par catégorie, graphique simple avec des divs proportionnelles). Zéro bibliothèque externe, uniquement React + Tailwind v4. Cette appli mobilise JSX, props, useState, useEffect (localStorage), Context et responsive — tous les concepts du cours.</li>
+      <li><strong>Refactorise ton e-commerce :</strong> repasse sur ton code e-commerce et identifie 3 choses à améliorer : une logique dupliquée à extraire en hook, un composant trop gros à découper, et un endroit où tu pourrais mieux utiliser les classes Tailwind. Applique les corrections.</li>
+      <li><strong>Déploiement alternatif :</strong> après Vercel, déploie la même appli sur Netlify (gratuit aussi). Compare l'expérience de déploiement. Teste que les routes React Router fonctionnent bien (le fichier <code>_redirects</code> de Netlify est l'équivalent de <code>vercel.json</code>).</li>
+    </ul>
+    <div class="iso-divider">test de la feuille blanche — bilan final</div>
+    <ul>
+      <li><strong>Le vrai test :</strong> sans regarder aucune ressource, construis en 2 heures une appli React complète de ton choix avec : routing multi-pages, au moins un Context global, des données chargées depuis une API publique, et un design responsive en Tailwind v4. Si tu y arrives — tu as vraiment appris. Sinon, identifie précisément où tu as bloqué et reviens au module correspondant.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
